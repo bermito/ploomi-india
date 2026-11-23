@@ -1,0 +1,9 @@
+Ploomi Coffee by Bermito | Wholesale website
+
+Unzip this archive. Open index.html for a local preview.
+
+To upload on GitHub, add the extracted index.html, assets folder, wholesale folder and .nojekyll to the root of your website repository. Keep the folders intact. When updating bermito/ploomi-india, keep existing files such as CNAME and merge the assets folders. This version supplies the homepage and the /wholesale/ page.
+
+If this is a new GitHub Pages repository, choose Settings > Pages > Deploy from a branch, select your publishing branch and /(root). This site does not require a build step, API key or server.
+
+Contact links use +91 98475 99828 and hello@bermito.com. Photos, illustrations and the Ploomi wordmark are bundled for use on the site.
