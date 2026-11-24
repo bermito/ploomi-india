@@ -1,9 +1,7 @@
-Ploomi Coffee by Bermito | Wholesale website
+Ploomi Coffee by Bermito — wholesale website
 
-Unzip this archive. Open index.html for a local preview.
+Unzip the archive and open index.html to preview it locally. For GitHub Pages or a static Vercel project, upload the extracted files and folders to the publishing root. Keep index.html, wholesale/, assets/, sitemap.xml, robots.txt and .nojekyll at the same level. Preserve any existing hosting configuration or custom-domain file. There is no dependency installation or build step.
 
-To upload on GitHub, add the extracted index.html, assets folder, wholesale folder and .nojekyll to the root of your website repository. Keep the folders intact. When updating bermito/ploomi-india, keep existing files such as CNAME and merge the assets folders. This version supplies the homepage and the /wholesale/ page.
+The preferred public hostname is https://www.ploomi.in/. Set the production domain in the host’s dashboard and, after publication, submit https://www.ploomi.in/sitemap.xml in the verified Search Console property. The homepage and /wholesale/ have different content and self-referencing canonical URLs.
 
-If this is a new GitHub Pages repository, choose Settings > Pages > Deploy from a branch, select your publishing branch and /(root). This site does not require a build step, API key or server.
-
-Contact links use +91 98475 99828 and hello@bermito.com. Photos, illustrations and the Ploomi wordmark are bundled for use on the site.
+Brand name: Ploomi Coffee by Bermito. Positioning: a wholesale-only specialty coffee brand from Kerala. Reference profiles describe blend directions, not confirmed inventory or ingredients. The calculator estimates full double shots before waste. Its optional INR price is the visitor’s own wholesale quote. Enquiries open an editable WhatsApp or email draft.
