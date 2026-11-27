@@ -1,0 +1,64 @@
+/* Shared additions for the delivery pages and the café buying guides. */
+.supply-page .ip-crumb { margin-bottom: clamp(1.6rem, 4vw, 3.4rem); }
+.supply-layout { max-width: 1230px; margin: 0 auto; padding: clamp(1.3rem,3vw,2.4rem) var(--side) clamp(3rem,6vw,5rem); }
+.supply-hero { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(185px,.6fr); align-items: center; gap: clamp(1.3rem,5vw,5rem); }
+.supply-hero h1 { margin: 0; max-width: 19ch; font-size: clamp(2.35rem,5vw,4.65rem); line-height: 1.03; letter-spacing: -.055em; text-wrap: balance; overflow-wrap: break-word; }
+.supply-hero p { color: var(--body); margin: .85rem 0; max-width: 56ch; }
+.supply-hero .supply-lead { font-size: clamp(1.05rem,1.6vw,1.3rem); }
+.supply-hero img { width: 100%; max-width: 300px; margin-inline: auto; height: auto; mix-blend-mode: multiply; }
+.supply-actions { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; align-items: center; margin-top: 1.2rem; }
+.supply-section { margin-top: clamp(2.5rem,6vw,4.65rem); border-top: 1px solid var(--blue-line); padding-top: clamp(1.25rem,3vw,2rem); scroll-margin-top: 1rem; }
+.supply-section h2, .supply-lookup h2 { font-size: clamp(1.55rem,3.25vw,2.6rem); line-height: 1.12; letter-spacing: -.045em; margin: 0 0 .75rem; }
+.supply-section p, .supply-lookup p { color: var(--body); max-width: 65ch; margin: .5rem 0 1rem; }
+.supply-split { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: start; gap: clamp(1.4rem,5vw,5rem); }
+.supply-blends { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem,4vw,3rem); }
+.supply-blend { display: grid; grid-template-columns: minmax(75px,.7fr) minmax(0,1.35fr); gap: 1rem; align-items: center; padding: .8rem 0 1rem; border-bottom: 2px solid var(--ink); color: var(--ink); text-decoration: none; }
+.supply-blend img { width: 100%; height: 100px; object-fit: contain; mix-blend-mode: multiply; }
+.supply-blend strong { display: block; font-size: clamp(1.15rem,2vw,1.5rem); letter-spacing: -.035em; }
+.supply-blend small { display: block; margin-top: .3rem; font-size: .95rem; color: var(--body); }
+.supply-blend:hover strong, .supply-areas a:hover { text-decoration: underline; }
+.supply-areas { list-style: none; padding: 0; margin: .8rem 0 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 2rem; }
+.supply-areas li { border-bottom: 1px solid var(--line); min-width: 0; }
+.supply-areas a { min-height: 48px; display: flex; align-items: center; text-decoration: none; font-weight: 700; overflow-wrap: anywhere; }
+.supply-links { list-style: none; margin: .5rem 0 0; padding: 0; }
+.supply-links a, .supply-inline a { display: inline-flex; align-items: center; min-height: 44px; }
+.supply-inline { display: flex; flex-wrap: wrap; gap: 0 1.15rem; }
+.supply-lookup, .guide-calculator { padding: clamp(1.15rem,3.5vw,2rem); background: #fff; border: 1px solid var(--blue-line); border-radius: 5px; }
+.supply-lookup h2 { font-size: clamp(1.45rem,2.3vw,1.9rem); }
+.supply-lookup label,.guide-calculator label,.area-filter label { display: grid; gap: .3rem; font-weight: 700; }
+.supply-input-line { display: flex; align-items: end; flex-wrap: wrap; gap: .65rem; }
+.supply-input-line input, .guide-calculator input, .area-filter input { width: 100%; max-width: 100%; color: var(--navy); background: #fff; border: 1px solid #8490aa; border-radius: 4px; padding: .65rem .75rem; min-height: 46px; }
+.supply-input-line label { width: 11rem; max-width: 100%; }
+.supply-input-line button { background:var(--ink); color:white; border:0; border-radius:4px; font-weight:700; padding:.65rem 1rem; min-height:46px; }
+.pin-result { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: .75rem; }
+.pin-result a { min-height: 44px; display: inline-flex; align-items: center; margin-right: .8rem; }
+.pin-result h3 { margin: .1rem 0 .5rem; font-size: 1.15rem; line-height: 1.35; }
+.pin-result p { margin-bottom: .45rem; }
+.pin-result .pickup { color: var(--ink); font-weight: 700; }
+.area-filter { margin: 1rem 0; max-width: 24rem; }
+.guide-calculator { margin: 1.5rem 0; }
+.guide-calculator h2 { margin-top: 0; }
+.guide-fields { display:grid; grid-template-columns: 1fr 1fr; gap: .8rem 1rem; }
+.guide-fields label { font-size:.95rem; }
+.guide-calculator output { display:block; margin:.9rem 0 .2rem; font-weight:700; color:var(--ink); }
+.supply-compare { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+.supply-compare td,.supply-compare th { padding: .55rem .45rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.supply-compare th { color: var(--ink); }
+.supply-compare td { color: var(--body); }
+@media (max-width: 740px) {
+  .supply-layout { padding-inline: clamp(1rem,4.8vw,1.75rem); }
+  .supply-hero { grid-template-columns: minmax(0,1fr); gap: .8rem; }
+  .supply-hero img { max-width: 145px; margin-inline: 0; }
+  .supply-hero .supply-art { order: 1; justify-self: end; }
+  .supply-split,.supply-blends { grid-template-columns: minmax(0,1fr); }
+  .supply-blends { gap: .3rem; }
+  .supply-blend { grid-template-columns: 85px minmax(0,1fr); }
+  .supply-blend img { height: 72px; }
+  .supply-areas { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 1rem; }
+}
+@media (max-width: 420px) {
+  .supply-areas { grid-template-columns: 1fr; }
+  .guide-fields { grid-template-columns: 1fr; }
+  .supply-hero img { max-width: 115px; }
+}
+
