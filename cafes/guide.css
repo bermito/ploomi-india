@@ -25,10 +25,10 @@
 }
 .guide-entry h2 { font-size: clamp(1.55rem, 3vw, 2.6rem); }
 .guide-entry h2 a { text-decoration-thickness: .07em; text-underline-offset: .15em; }
-.guide-entry h2 a:hover { color: var(--red); }
+.guide-entry h2 a:hover { color: var(--navy); text-decoration-thickness: .12em; }
 .guide-entry p { max-width: 48ch; margin-bottom: 0; }
 .guide-entry .guide-area, .guide-hero .guide-area {
-  color: var(--red);
+  color: var(--ink);
   font-size: .96rem;
   margin: 0 0 8px;
   font-weight: 700;
@@ -111,7 +111,7 @@
   width: 100%;
   min-height: 46px;
   padding: .5rem .7rem;
-  border: 1px solid #8490aa;
+  border: 1px solid var(--control-line);
   border-radius: 4px;
   background: white;
   color: var(--navy);
@@ -171,7 +171,7 @@
 .cafe-page { display: grid; min-height: 49px; align-content: center; padding: .6rem 0; text-decoration: none; overflow-wrap: anywhere; }
 .cafe-page strong { color: var(--ink); text-decoration: underline; text-underline-offset: .18em; }
 .cafe-page span { color: var(--body); font-size: .9rem; padding-top: .1rem; }
-.cafe-page:hover strong, .directory-reset:hover { color: var(--red); }
+.cafe-page:hover strong, .directory-reset:hover { color: var(--navy); text-decoration-thickness: .14em; }
 .directory-kerala { border-top: 1px solid var(--blue-line); padding-top: 1.3rem; margin-top: 2rem; }
 @media (max-width: 680px) {
   .directory-hero { display: block; }
@@ -180,3 +180,9 @@
   .directory-reset { justify-self: start; }
   .cafe-groups, .cafe-list { grid-template-columns: minmax(0,1fr); }
 }
+
+/* Long neighbourhood names and contact links must fit narrow phone screens. */
+.ip-shell .ip-intro h1,
+.ip-crumb [aria-current="page"],
+.guide-panel dd,
+.guide-links a { min-width: 0; overflow-wrap: anywhere; }

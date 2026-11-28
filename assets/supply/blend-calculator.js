@@ -27,6 +27,27 @@
     const recipe = find("[data-recipe]");
     const quote = find("[data-estimate-quote]");
     const contact = new URL(quote.getAttribute("href"), document.baseURI);
+    const sampleForm = new URL("../samples/", contact);
+    const productDir = new URL("../coffees/", contact);
+    const sample = document.createElement("a");
+    sample.className = "ip-link";
+    sample.dataset.estimateSamples = "";
+    sample.textContent = "Request paid samples";
+    const actions = document.createElement("div");
+    actions.className = "ip-direct";
+    quote.before(actions);
+    actions.append(quote, sample);
+    const buyerLinks = [];
+    for (const anchor of document.querySelectorAll("main a[href]")) {
+      if (section.contains(anchor) || anchor.hasAttribute("data-pin-contact")) continue;
+      const url = new URL(anchor.href);
+      if (url.origin !== contact.origin) continue;
+      const wholesaleQuote = url.pathname === contact.pathname && (url.searchParams.get("interest") || "Wholesale coffee") === "Wholesale coffee";
+      if (wholesaleQuote ||
+          url.pathname === sampleForm.pathname || url.pathname.startsWith(productDir.pathname)) {
+        buyerLinks.push({ anchor, url });
+      }
+    }
     const pinChecker = document.querySelector("[data-pin-widget] input[name=pin]");
     const split = find(".bc-split");
     let area = section.dataset.area;
@@ -45,10 +66,33 @@
       }
     }
     error.id = "coffee-estimate-error";
+    let edited = false;
+
+    function transfer(url, pin, picks, kg, fromPlanner) {
+      const params = url.searchParams;
+      if (area) params.set("area", city && area.startsWith(city + ", ") ? area.slice(city.length + 2) : area);
+      if (city) params.set("city", city);
+      if (pin) params.set("pin", pin);
+      if (fields.format.value) params.set("format", fields.format.value);
+      if (fromPlanner) {
+        params.set("brew", "Espresso");
+        if (kg >= .01) params.set("kg", kg.toFixed(2));
+        if (!params.has("blend")) picks.forEach(key => params.append("blend", key));
+      }
+      return url;
+    }
+
+    function updateBuyerLinks(pin, picks, kg, estimateQuote) {
+      for (const { anchor, url } of buyerLinks) {
+        if (edited && estimateQuote && url.pathname === contact.pathname) anchor.href = estimateQuote.href;
+        else anchor.href = transfer(new URL(url), pin, picks, kg, edited).href;
+      }
+    }
 
     function update() {
       const blend = fields.blend.value;
       const isSplit = blend === "both";
+      const picks = isSplit ? ["house", "tiramisu"] : [blend];
       split.hidden = !isSplit;
       fields.split.disabled = !isSplit;
       const invalid = Object.keys(limits).filter(name => !fields[name].validity.valid);
@@ -67,8 +111,11 @@
       if (badPin) problems.push("Enter a six-digit Indian delivery PIN, or leave it blank.");
       error.textContent = problems.join(" ");
       error.hidden = problems.length === 0;
-      quote.hidden = problems.length > 0;
-      if (quote.hidden) quote.removeAttribute("href");
+      for (const action of [quote, sample]) {
+        action.hidden = problems.length > 0;
+        if (action.hidden) action.removeAttribute("href");
+      }
+      if (problems.length) updateBuyerLinks(badPin ? "" : pin, picks, 0);
       const dose = fields.dose.valueAsNumber;
       const loss = fields.loss.valueAsNumber;
       recipe.textContent = invalid.includes("dose") || invalid.includes("loss") ? "Check your recipe" :
@@ -114,21 +161,17 @@
         }
       }
       if (badPin) return;
-      const link = new URL(contact);
+      const link = transfer(new URL(contact), pin, picks, kg, true);
       const params = link.searchParams;
-      params.set("interest", blend === "house" || blend === "tiramisu" ? blendNames[blend] : "Wholesale coffee");
-      params.set("brew", "Espresso");
-      if (kg >= .01) params.set("kg", kg.toFixed(2));
-      if (fields.format.value) params.set("format", fields.format.value);
-      if (city) params.set("city", city);
+      params.set("interest", isSplit ? "House and Tiramisu Blends" : blend === "recommend" ? "Wholesale coffee" : blendNames[blend]);
       const message = ["Please quote for about " + quantity(kg) + " of espresso coffee per week."];
       if (area) message.push("Wholesale area: " + area + ".");
-      if (pin) message.push("Delivery PIN: " + pin + ".");
       message.push("Blend: " + (assigned ? breakdown.join(" / ") : "Help me choose") + ".");
-      message.push("Coffee format: " + (fields.format.value || "Let’s discuss") + ".");
       message.push("Estimate: " + drinks + " drinks a day × " + days + " open days per week, " + dose + " g per drink, " + loss + "% loss.");
       params.set("message", message.join("\n"));
       quote.href = link.href;
+      sample.href = transfer(new URL(sampleForm), pin, picks, kg, true).href;
+      updateBuyerLinks(pin, picks, kg, link);
     }
 
     // Keep the optional PIN consistent with the delivery checker on the same page.
@@ -145,8 +188,9 @@
         }
       });
     }
-    form.addEventListener("input", update);
-    form.addEventListener("change", update);
+    function edit() { edited = true; update(); }
+    form.addEventListener("input", edit);
+    form.addEventListener("change", edit);
     form.addEventListener("submit", event => { event.preventDefault(); update(); });
     update();
     form.hidden = false;

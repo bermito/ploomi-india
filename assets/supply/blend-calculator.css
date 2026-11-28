@@ -53,13 +53,13 @@
   min-height: 44px;
   margin-top: .3rem;
   padding: .55rem .6rem;
-  border: 1px solid #8895ad;
+  border: 1px solid var(--control-line);
   border-radius: 4px;
   background: white;
   color: var(--navy);
   font: 400 1rem/1.4 var(--font);
 }
-.bc-controls input[aria-invalid="true"] { border-color: var(--red); }
+.bc-controls input[aria-invalid="true"] { border: 2px solid var(--ink); }
 .bc-controls small { font-size: .83rem; font-weight: 400; }
 .bc-controls fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .bc-controls legend { padding: 0 0 .3rem; }
@@ -74,7 +74,7 @@
   border-radius: 4px;
   cursor: pointer;
 }
-.bc-options label:has(input:checked) { border-color: var(--ink); background: #eef2ff; }
+.bc-options label:has(input:checked) { border-color: var(--ink); background: var(--ink); color: white; }
 .bc-options input { flex: 0 0 auto; width: 1rem; height: 1rem; margin: 0; accent-color: var(--ink); }
 .bc-recipe { border-block: 1px solid var(--line); }
 .bc-recipe summary { min-height: 44px; padding-block: .6rem; color: var(--ink); font-weight: 700; }
@@ -91,12 +91,12 @@
   padding: clamp(1.2rem, 3vw, 2rem);
   border-radius: 5px;
   background: var(--paper-deep);
-  border: 1px solid #d7c8a5;
+  border: 1px solid var(--blue-line);
 }
 .bc-estimate > div { width: 100%; }
 .blend-calculator .bc-estimate h3 {
   margin: 0;
-  color: var(--navy);
+  color: var(--ink);
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0;
@@ -111,12 +111,12 @@
   line-height: 1;
 }
 .blend-calculator .bc-yield { margin: .6rem 0; color: var(--body); font-size: .94rem; }
-.bc-allocation { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid #cbbd98; }
-.bc-bar { height: .45rem; overflow: hidden; border-radius: 2px; background: var(--red); }
+.bc-allocation { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.bc-bar { height: .45rem; overflow: hidden; border-radius: 2px; background: repeating-linear-gradient(135deg, var(--ink) 0 1px, white 1px 4px); box-shadow: inset 0 0 0 1px var(--control-line); }
 .bc-bar span { display: block; height: 100%; background: var(--ink); }
 .bc-row { display: flex; justify-content: space-between; gap: .75rem; margin-top: .5rem; color: var(--navy); font-size: .94rem; }
 .bc-row strong { text-align: right; white-space: nowrap; }
-.blend-calculator .bc-error { color: #8b261a; margin: .6rem 0 0; font-size: .94rem; }
+.blend-calculator .bc-error { color: var(--navy); font-weight: 700; margin: .6rem 0 0; font-size: .94rem; }
 .bc-quote {
   display: inline-flex;
   align-items: center;
@@ -125,12 +125,12 @@
   min-height: 46px;
   padding: .55rem 1rem;
   border-radius: 4px;
-  background: var(--red);
+  background: var(--ink);
   color: white;
   font-weight: 700;
   text-decoration: none;
 }
-.bc-quote:hover { text-decoration: underline; }
+.bc-quote:hover, .bc-quote:active { background: var(--navy); text-decoration: underline; }
 @container (max-width: 650px) {
   .bc-form { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
   .bc-estimate { gap: .75rem; }

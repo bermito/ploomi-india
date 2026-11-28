@@ -1,0 +1,137 @@
+/* These styles belong to the homepage film and the header that overlays it. */
+.pc-home {
+  --home-header-height: 73px;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(200svh - var(--home-header-height) + 1px);
+}
+.pc-home main { display: flex; flex-direction: column; flex: 1; }
+.pc-home .pc-counter { flex: 1; }
+.pc-home :where(#counter, .pc-panel, #supply-calculator, .service-rail a) {
+  scroll-margin-top: calc(var(--home-header-height) + 8px);
+}
+.pc-home .pc-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  color: white;
+  background: transparent;
+  border-color: transparent;
+}
+.pc-home .pc-header.film-header-ready { position: fixed; }
+.pc-home .pc-header.is-past-film {
+  color: var(--ink);
+  background: white;
+  border-bottom-color: var(--blue-line);
+}
+.pc-home .pc-header .pc-mainnav a,
+.pc-home .pc-header .pc-menu summary { color: inherit; }
+.pc-home .pc-header .pc-menu nav { color: var(--ink); }
+.pc-home .pc-header:not(.is-past-film) .pc-brand img { filter: brightness(0) invert(1); }
+.pc-home .pc-header:not(.is-past-film) .pc-mainnav [aria-current="page"]::after { background: currentColor; }
+.pc-home .pc-header:not(.is-past-film) .pc-header-cta {
+  background: transparent;
+  color: white;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.pc-home .pc-header:not(.is-past-film) .pc-header-cta:hover {
+  background: white;
+  color: var(--ink);
+}
+.pc-home .pc-header.is-past-film { background: white; color: var(--ink); border-color: var(--blue-line); }
+.pc-home .pc-header .pc-menu nav {
+  color: var(--ink);
+  max-height: calc(100svh - var(--home-header-height) - 8px);
+  overflow-y: auto;
+}
+.pc-home .pc-header:not(.is-past-film) :where(a, summary):focus-visible,
+.pc-hero :where(a, button):focus-visible { outline: 3px solid white; outline-offset: 4px; }
+.pc-home .pc-header .pc-menu nav a:focus-visible { outline-color: var(--ink); }
+.pc-home .pc-hero {
+  isolation: isolate;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #15130f;
+}
+.pc-home .pc-hero .hero-poster,
+.pc-home .pc-hero .hero-film {
+  z-index: -3;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.pc-home .pc-hero .hero-film { z-index: -2; object-fit: cover; opacity: 0; }
+.pc-home .pc-hero .hero-film.has-frame { opacity: 1; }
+.pc-home .hero-poster img { object-fit: cover; object-position: center; }
+.pc-home .pc-hero::before {
+  background: linear-gradient(180deg, rgb(10 12 14 / 62%) 0%, transparent 28%, transparent 52%, rgb(10 12 14 / 44%) 100%),
+              linear-gradient(90deg, rgb(10 12 14 / 68%) 0%, rgb(10 12 14 / 37%) 46%, transparent 84%);
+}
+.pc-home .hero-inner {
+  justify-content: flex-end;
+  padding-block: max(110px, calc(var(--home-header-height) + 26px)) clamp(86px, 13svh, 150px);
+}
+.pc-home .pc-hero h1 {
+  margin: 0;
+  max-width: 15ch;
+  font-size: clamp(3.15rem, 7.8vw, 7.5rem);
+  line-height: .98;
+  text-wrap: balance;
+}
+.pc-home .pc-hero h1 span::after { background: currentColor; }
+.pc-home .pc-hero p { margin-top: 22px; max-width: 46ch; font-size: clamp(1rem, 1.4vw, 1.25rem); line-height: 1.45; }
+.pc-home .pc-hero .hero-quote {
+  display: inline-flex;
+  margin-top: 24px;
+  background: white;
+  color: var(--ink);
+}
+.pc-home .pc-hero .hero-quote:hover { text-decoration: underline; }
+.hero-film-toggle {
+  position: absolute;
+  right: var(--side);
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid rgb(255 255 255 / 75%);
+  border-radius: 24px;
+  background: rgb(12 13 13 / 58%);
+  color: white;
+  font-size: .875rem;
+}
+.film-control-icon {
+  width: 0;
+  height: 0;
+  border-block: 6px solid transparent;
+  border-left: 9px solid currentColor;
+}
+.hero-film-toggle.is-playing .film-control-icon {
+  width: 9px;
+  height: 12px;
+  border: 0;
+  border-inline: 3px solid currentColor;
+}
+@media (max-width: 740px) {
+  .pc-home { --home-header-height: 59px; }
+  .pc-home .hero-inner { padding-bottom: max(90px, 12svh); }
+  .pc-home .pc-hero p { margin-top: 19px; max-width: 37ch; }
+  .pc-home .pc-hero .hero-quote { margin-top: 20px; }
+  .pc-home .pc-hero::before {
+    background: linear-gradient(180deg, rgb(7 9 10 / 65%) 0%, rgb(7 9 10 / 5%) 28%, rgb(7 9 10 / 20%) 42%, rgb(7 9 10 / 76%) 90%);
+  }
+  .hero-film-toggle { right: clamp(16px,4.8vw,28px); }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .pc-home .hero-inner { padding-block: calc(var(--home-header-height) + 12px) 24px; }
+  .pc-home .pc-hero h1 { font-size: clamp(2.5rem, 7vw, 4.4rem); }
+  .pc-home .pc-hero p { margin-top: 10px; }
+  .pc-home .pc-hero .hero-quote { margin-top: 12px; }
+}

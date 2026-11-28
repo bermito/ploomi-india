@@ -6,7 +6,8 @@
 .ip-intro{margin-bottom:26px}.ip-intro>p,.ip-article .lead{font-size:clamp(1.06rem,1.6vw,1.35rem);line-height:1.5}
 .ip-acts,.ip-direct{display:flex;align-items:center;flex-wrap:wrap;gap:14px 23px}.ip-acts{margin:18px 0}
 .ip-button,.ip-link{font-family:var(--font);font-weight:700;display:inline-flex;align-items:center;min-height:44px}
-.ip-button{background:var(--red);color:white;border:0;border-radius:4px;padding:10px 17px;text-decoration:none}
+.ip-button{background:var(--ink);color:white;border:0;border-radius:4px;padding:10px 17px;text-decoration:none}
+.ip-button:hover,.ip-button:active{background:var(--navy);color:white;text-decoration:underline}
 .ip-link{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px}
 .ip-split,.ip-enquiry,.ip-product{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.93fr);gap:clamp(30px,7vw,104px);align-items:start}
 .ip-split,.ip-product{align-items:center}.ip-art,.ip-coffee-art{width:100%;height:auto;mix-blend-mode:multiply}
@@ -21,7 +22,7 @@
 .ip-picks label,.ip-channel label{min-height:44px;display:flex;align-items:center;gap:7px;border:1px solid var(--blue-line);padding:8px;border-radius:4px;cursor:pointer}
 .ip-form input,.ip-form select,.ip-form textarea,.ip-review textarea{font:400 1rem/1.4 var(--font);max-width:100%;color:var(--body);accent-color:var(--ink)}
 .ip-field{display:grid;align-content:start;font-size:.92rem;min-width:0}
-.ip-field input,.ip-field select,.ip-field textarea,.ip-review textarea{min-height:44px;width:100%;padding:9px;border:1px solid var(--blue-line);border-radius:3px;background:white}
+.ip-field input,.ip-field select,.ip-field textarea,.ip-review textarea{min-height:44px;width:100%;padding:9px;border:1px solid var(--control-line);border-radius:3px;background:white}
 .ip-form textarea,.ip-review textarea{resize:vertical}.ip-form-details{border-block:1px solid var(--line)}.ip-extras{padding:9px 0 16px}
 .ip-note,.ip-date,.ip-category,.ip-shell figcaption{font-size:.88rem}.ip-note{margin:0}.ip-review h2{margin:0 0 16px}
 .ip-range{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px)}

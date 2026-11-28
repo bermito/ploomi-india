@@ -42,7 +42,9 @@
         (place ? " (" + place + ")" : "") + " for a wholesale coffee order. What is the estimated arrival date?";
       result.querySelector("[data-pin-whatsapp]").href = whatsApp(enquiry);
       const other = new URL(locationPath, document.baseURI);
-      other.searchParams.set("message", enquiry);
+      other.searchParams.set("pin", pin);
+      if (place) other.searchParams.set("pinArea", place);
+      other.searchParams.set("message", "Please check courier delivery for a wholesale coffee order and confirm the estimated arrival date.");
       result.querySelector("[data-pin-contact]").href = other.href;
 
       const pickup = result.querySelector("[data-pickup]");
