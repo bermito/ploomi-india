@@ -3,7 +3,6 @@
 
   const contactNumber = "919847599828";
   const whatsApp = message => "https://wa.me/" + contactNumber + "?text=" + encodeURIComponent(message);
-  const displayName = value => value.toLowerCase().replace(/\b[a-z]/g, letter => letter.toUpperCase());
 
   function bindPinChecker(widget) {
     const form = widget.querySelector("form");
@@ -28,23 +27,19 @@
         return;
       }
 
-      // A PIN can serve multiple postal districts or cross a state border.
-      const matches = (window.ploomiPostalAreas || []).filter(group =>
+      // Use exact, corroborated PIN entries. Multiple rows need a manual check.
+      const matches = (window.ploomiDeliveryAreas || []).filter(group =>
         (" " + group[2] + " ").includes(" " + pin + " ")
       );
-      const labels = [...new Set(matches.map(group =>
-        displayName(group[1]) + ", " + displayName(group[0])
-      ))];
-      const place = labels.length ? labels.join(" / ") : "";
+      const [state, locality] = matches.length === 1 ? matches[0] : [];
+      const place = [locality, state].filter(Boolean).join(", ");
       status.textContent = place ? pin + " · " + place : "Delivery enquiry for PIN " + pin;
       const detail = result.querySelector("[data-pin-detail]");
-      detail.textContent = place
-        ? "We’ll check this route with our courier and confirm the estimated delivery date for your order."
-        : "We’ll verify this PIN and the estimated delivery date with our courier. Include your town or village in the message.";
-      const area = widget.dataset.area;
+      detail.textContent = locality
+        ? "We’ll check the courier route and confirm an estimated arrival date for your order."
+        : "Include your town or village in the enquiry so we can confirm the delivery area and estimated arrival with our courier.";
       const enquiry = "Hello Ploomi, please check courier delivery to PIN " + pin +
-        (place ? " (" + place + ")" : "") + " for a wholesale coffee order." +
-        (area ? " I was viewing your " + area + " supply page." : "");
+        (place ? " (" + place + ")" : "") + " for a wholesale coffee order. What is the estimated arrival date?";
       result.querySelector("[data-pin-whatsapp]").href = whatsApp(enquiry);
       const other = new URL(locationPath, document.baseURI);
       other.searchParams.set("message", enquiry);
@@ -57,23 +52,6 @@
       }
       result.hidden = false;
       result.focus();
-    });
-  }
-
-  function bindAreaSearch(picker) {
-    const panel = picker.closest("section");
-    const links = [...panel.querySelectorAll("[data-area-name]")];
-    const status = panel.querySelector("[data-found]");
-    const box = picker.querySelector("input");
-    picker.hidden = false;
-    box.addEventListener("input", () => {
-      const query = box.value.trim().toLowerCase();
-      const count = links.filter(item => {
-        item.hidden = !item.dataset.areaName.toLowerCase().includes(query);
-        return !item.hidden;
-      }).length;
-      status.textContent = query ? (count ? count + (count === 1 ? " match." : " matches.") :
-        "No match. Try a state or district name, or check your PIN below.") : "";
     });
   }
 
@@ -109,7 +87,6 @@
   }
 
   document.querySelectorAll("[data-pin-widget]").forEach(bindPinChecker);
-  document.querySelectorAll(".area-filter").forEach(bindAreaSearch);
   document.querySelectorAll("form.guide-calculator").forEach(bindCalculator);
 })();
 

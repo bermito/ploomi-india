@@ -57,7 +57,7 @@
     $('#calc-error').textContent=error;
     const fallback = new URLSearchParams({blend:state.blend,serve:state.serve});
     if (kg>0) fallback.set('kg',String(kg));
-    $('[data-enquire="coffee"]').href='samples/index.html?'+fallback;
+    $('[data-enquire="coffee"]').href='samples/?'+fallback;
   }
   function updateCoffee(lift) {
     profiles.forEach(p=>{p.hidden=p.dataset.profile!==state.blend;});
@@ -65,7 +65,7 @@
     selectButtons('blend',state.blend);
     selectButtons('serve',state.serve);
     if(lift) $scene('drawer').dataset.picked=state.blend;
-    $('#blend-guide').href='coffees/'+state.blend+'/index.html';
+    $('#blend-guide').href='coffees/'+state.blend+'/';
     rate.value=rateByBlend[state.blend];
     calculate();
   }
@@ -100,8 +100,8 @@
   }
   function followHash() {
     let name=location.hash.slice(1).replace(/^offer-/,'');
-    if(name==='business'||name==='supply'){location.replace('wholesale/index.html');return;}
-    if(name==='contact'){location.replace('contact/index.html');return;}
+    if(name==='business'||name==='supply'){location.replace('wholesale/');return;}
+    if(name==='contact'){location.replace('contact/');return;}
     if(!knownTabs.includes(name)) name='coffee';
     changeTab(name);
   }

@@ -1,0 +1,191 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/dist",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/about",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/about/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/about/index.html",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/coffees",
+      "destination": "/coffees/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/coffees/",
+      "destination": "/coffees/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/coffees/index.html",
+      "destination": "/coffees/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/coffees/christmas",
+      "destination": "/coffees/christmas/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/coffees/christmas/",
+      "destination": "/coffees/christmas/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/coffees/christmas/index.html",
+      "destination": "/coffees/christmas/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/coffees/house",
+      "destination": "/coffees/house/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/coffees/house/",
+      "destination": "/coffees/house/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/coffees/house/index.html",
+      "destination": "/coffees/house/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/coffees/tiramisu",
+      "destination": "/coffees/tiramisu/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/coffees/tiramisu/",
+      "destination": "/coffees/tiramisu/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/coffees/tiramisu/index.html",
+      "destination": "/coffees/tiramisu/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/contact",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/contact/",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/contact/index.html",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/faq",
+      "destination": "/faq/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/faq/",
+      "destination": "/faq/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/faq/index.html",
+      "destination": "/faq/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/privacy",
+      "destination": "/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/privacy/",
+      "destination": "/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/privacy/index.html",
+      "destination": "/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/samples",
+      "destination": "/samples/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/samples/",
+      "destination": "/samples/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/samples/index.html",
+      "destination": "/samples/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/wholesale",
+      "destination": "/wholesale/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/wholesale/",
+      "destination": "/wholesale/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/wholesale/index.html",
+      "destination": "/wholesale/",
+      "permanent": true
+    },
+    {
+      "source": "/dist/sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/dist/robots.txt",
+      "destination": "/robots.txt",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:path+/index.html",
+      "destination": "/:path+/",
+      "permanent": true
+    }
+  ]
+}
