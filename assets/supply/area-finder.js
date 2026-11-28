@@ -97,5 +97,66 @@
     form.hidden = false;
   }
 
-  document.querySelectorAll("form.area-filter").forEach(bindFinder);
+  function bindMarketFinder(form) {
+    const section = form.closest("section");
+    const input = form.querySelector("input");
+    const status = section.querySelector("[data-market-status]");
+    const groups = Array.from(section.querySelectorAll("[data-market-group]"));
+    const entries = Array.from(section.querySelectorAll("[data-market-list] > li")).map(item => {
+      const link = item.querySelector("a");
+      const names = [item.dataset.place, item.dataset.region, item.dataset.aliases, link.textContent];
+      return { item, link, group: item.closest("[data-market-group]"), searchText: normalize(names.join(" ")) };
+    });
+    let openBeforeSearch;
+
+    function update() {
+      const searching = Boolean(input.value.trim());
+      const words = normalize(input.value).split(" ").filter(Boolean);
+      const matches = [];
+      const matchedGroups = new Set();
+
+      for (const entry of entries) {
+        const match = !searching || (words.length > 0 && words.every(word => entry.searchText.includes(word)));
+        entry.item.hidden = !match;
+        if (match) {
+          matches.push(entry);
+          matchedGroups.add(entry.group);
+        }
+      }
+
+      if (searching) {
+        if (!openBeforeSearch) openBeforeSearch = new Set(groups.filter(group => group.open));
+        for (const group of groups) {
+          group.hidden = !matchedGroups.has(group);
+          group.open = !group.hidden;
+        }
+        status.textContent = matches.length === 0 ? "No matching places. Try another spelling or a state name."
+          : matches.length === 1 ? "1 place matches." : matches.length + " places match.";
+      } else {
+        if (openBeforeSearch) {
+          for (const group of groups) {
+            group.hidden = false;
+            group.open = openBeforeSearch.has(group);
+          }
+          openBeforeSearch = null;
+        }
+        status.textContent = "";
+      }
+      return matches;
+    }
+
+    input.addEventListener("input", update);
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!input.value.trim()) return;
+      const matches = update();
+      if (matches.length === 1) matches[0].link.click();
+      if (matches.length > 1) matches[0].link.focus();
+    });
+    update();
+    form.hidden = false;
+  }
+
+  document.querySelectorAll("form.area-filter:not([data-market-finder])").forEach(bindFinder);
+  document.querySelectorAll("form[data-market-finder]").forEach(bindMarketFinder);
 })();

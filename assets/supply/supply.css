@@ -62,3 +62,8 @@
   .supply-hero img { max-width: 115px; }
 }
 
+.market-directory details { border-bottom: 1px solid var(--blue-line); }
+.market-directory summary { color: var(--ink); cursor: pointer; padding: .9rem .25rem; font-weight: 700; }
+.market-directory summary small { margin-inline-start: .6rem; font-weight: 400; color: var(--body); }
+.market-directory .market-list { margin-block: .1rem 1rem; }
+.market-directory details[hidden], .market-directory li[hidden], .market-directory form[hidden] { display: none; }
