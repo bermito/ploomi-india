@@ -3,6 +3,21 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/cafes/kochi/arasta",
+      "destination": "/cafes/kochi/",
+      "permanent": true
+    },
+    {
+      "source": "/cafes/kochi/arasta/",
+      "destination": "/cafes/kochi/",
+      "permanent": true
+    },
+    {
+      "source": "/cafes/kochi/arasta/index.html",
+      "destination": "/cafes/kochi/",
+      "permanent": true
+    },
+    {
       "source": "/dist",
       "destination": "/",
       "permanent": true
