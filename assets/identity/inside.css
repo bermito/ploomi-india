@@ -1,0 +1,266 @@
+/* Shared interior art direction. Append after the existing page-specific controls. */
+body.ploomi-inner {
+  --pl-ink: #703e86;
+  --pl-orchid: #b388c6;
+  --pl-espresso: #57392e;
+  --pl-milk: #faf6ef;
+  --pl-orchid-wash: #f0e6f0;
+  --pl-pistachio-wash: #edf4e8;
+  --pl-periwinkle-wash: #eaeaf7;
+  --pl-pistachio: #ddf2d3;
+  --pl-butter: #f5efb1;
+  --ink: #703e86;
+  --navy: #57392e;
+  --paper: #faf6ef;
+  --paper-deep: #f0e6f0;
+  --body: #57392e;
+  --muted: #735d52;
+  --line: #d8cdc2;
+  --blue-line: #c6b7bc;
+  --control-line: #89727d;
+  background: var(--paper);
+  color: var(--body);
+}
+.ploomi-inner main {
+  line-height: 1.55;
+  min-width: 0;
+}
+.ploomi-inner main :is(h1,h2,h3) {
+  color: var(--pl-espresso);
+}
+.ploomi-inner main h1 {
+  max-width: 20ch;
+  letter-spacing: -.062em;
+  font-weight: 700;
+}
+.ploomi-inner .ip-shell,
+.ploomi-inner .supply-layout,
+.ploomi-inner .pc-guide {
+  width: min(100%, 86rem);
+  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+}
+.ploomi-inner :is(.ip-crumb,.supply-page .ip-crumb) {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: .875rem;
+}
+.ploomi-inner .ip-crumb [aria-current] { color: var(--body); }
+.ploomi-inner main a {
+  text-underline-offset: .22em;
+  text-decoration-thickness: .075em;
+}
+.ploomi-inner main :is(.pc-btn,.ip-button,.bc-quote,.supply-input-line button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: .75rem 1.3rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--pl-ink);
+  color: white;
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.ploomi-inner main :is(.pc-btn,.ip-button,.bc-quote,.supply-input-line button):hover {
+  color: white;
+  background: #553167;
+}
+.ploomi-inner main :is(.ip-link,.pc-text-link,.ip-crumb-link,.guide-links a) {
+  color: var(--pl-ink);
+}
+.ploomi-inner main :is(a,button,input,select,textarea,summary):focus-visible {
+  outline: 3px solid var(--pl-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+.ploomi-inner main :is(section,details,div,form,header,nav)[id],
+.ploomi-inner main [tabindex="-1"] { scroll-margin-top: 6.5rem; }
+
+/* The range reads as three printed tasting cards. Product drawings remain in their original colours. */
+.ploomi-inner .ip-range { gap: clamp(1.2rem, 3vw, 2.5rem); }
+.ploomi-inner .ip-range-card {
+  position: relative;
+  border-color: var(--line);
+  text-decoration: none;
+  color: var(--body);
+}
+.ploomi-inner .ip-range-card:hover .ip-range-text strong {
+  color: var(--pl-ink);
+  text-decoration: underline;
+}
+.ploomi-inner .ip-range-text strong {
+  color: var(--body);
+  font-size: clamp(1.25rem, 2.5vw, 1.85rem);
+  letter-spacing: -.045em;
+}
+.ploomi-inner .ip-reveal-art,
+.ploomi-inner .ip-product-art {
+  background: var(--pl-pistachio-wash);
+  border-radius: .65rem;
+}
+.ploomi-inner .ip-range-card:nth-child(2) .ip-reveal-art,
+.ploomi-inner .ip-product-art:has(img[src*="tiramisu"]) {
+  background: var(--pl-orchid-wash);
+}
+.ploomi-inner .ip-range-card:nth-child(3) .ip-reveal-art,
+.ploomi-inner .ip-product-art:has(img[src*="christmas"]) {
+  background: var(--pl-butter);
+}
+.ploomi-inner .ip-product-art {
+  aspect-ratio: 5 / 4;
+  min-height: 0;
+}
+.ploomi-inner .ip-product-art img { max-height: 100%; object-fit: contain; }
+.ploomi-inner .ip-product .ip-facts {
+  margin: clamp(1.25rem, 3vw, 2.25rem) 0;
+}
+.ploomi-inner .ip-product .ip-facts dt { color: var(--pl-ink); }
+.ploomi-inner .ip-article :is(h2,h3),
+.ploomi-inner .ip-journal-title {
+  letter-spacing: -.038em;
+}
+.ploomi-inner .ip-journal-title {
+  color: var(--body);
+  line-height: 1.16;
+}
+.ploomi-inner .ip-journal-list article > div > span {
+  color: var(--pl-ink);
+}
+.ploomi-inner .ip-journal-title:hover,
+.ploomi-inner .ip-journal-title:focus-visible {
+  color: var(--pl-ink);
+}
+.ploomi-inner :is(.ip-form-wrap,.bc-controls,.bc-estimate,.guide-panel,.supply-card,.supply-lookup) {
+  border-radius: .625rem;
+}
+.ploomi-inner .ip-form-wrap,.ploomi-inner .bc-controls {
+  border: 1px solid #d8cdc2;
+  background: #fffdf9;
+}
+.ploomi-inner .ip-form-wrap { border-top: .35rem solid var(--pl-orchid); }
+.ploomi-inner .ip-form label > span,
+.ploomi-inner .ip-form legend,
+.ploomi-inner .bc-controls :is(legend,label) {
+  color: var(--body);
+}
+.ploomi-inner main :is(input,select,textarea) {
+  color: var(--body);
+  accent-color: var(--pl-ink);
+}
+.ploomi-inner main :is(select,textarea,input[type="text"],input[type="search"],input[type="number"],input[type="email"]) {
+  min-height: 44px;
+  font-size: 1rem;
+}
+.ploomi-inner main select {
+  appearance: none;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23703E86' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-position: right .8rem center;
+  background-repeat: no-repeat;
+  background-size: .75rem .5rem;
+  padding-right: 2.25rem;
+}
+.ploomi-inner :is(.ip-picks,.ip-channel,.bc-options) label {
+  border-radius: .45rem;
+  border-color: var(--blue-line);
+  background: white;
+  color: var(--body);
+}
+.ploomi-inner :is(.ip-picks,.ip-channel,.bc-options) label:has(input:checked) {
+  border-color: var(--pl-ink);
+  background: var(--pl-orchid-wash);
+  color: var(--pl-ink);
+}
+.ploomi-inner .ip-field small { color: var(--muted); font-weight: 400; }
+.ploomi-inner .bc-estimate {
+  background: var(--pl-butter);
+  color: var(--body);
+  border: none;
+}
+.ploomi-inner .bc-estimate .bc-amount { color: var(--pl-ink); }
+.ploomi-inner .bc-bar span { background: var(--pl-ink); }
+.ploomi-inner .bc-controls input[aria-invalid="true"] {
+  border: 2px solid #913319;
+}
+.ploomi-inner .bc-error:not(:empty) { color: #7d2d18; }
+.ploomi-inner .supply-lookup,
+.ploomi-inner .guide-panel,
+.ploomi-inner .directory-filters {
+  border: 0;
+  background: var(--pl-pistachio-wash);
+}
+.ploomi-inner .supply-card { background: var(--pl-orchid-wash); }
+.ploomi-inner .guide-credit { background: var(--pl-orchid-wash); }
+.ploomi-inner .pc-route[open],
+.ploomi-inner .ip-faq details[open] {
+  border-top-color: var(--pl-orchid);
+}
+.ploomi-inner .ip-faq details:last-child { border-bottom: 1px solid var(--line); }
+.ploomi-inner .ip-faq details > summary,
+.ploomi-inner .pc-route > summary {
+  min-height: 54px;
+  color: var(--body);
+}
+.ploomi-inner .ip-faq details[open] > summary,
+.ploomi-inner .pc-route[open] > summary {
+  color: var(--pl-ink);
+}
+.ploomi-inner .ip-faq summary::after,
+.ploomi-inner .market-directory summary::after {
+  border-color: var(--pl-ink);
+}
+.ploomi-inner main .ploomi-motion {
+  mix-blend-mode: multiply;
+}
+.ploomi-inner .ploomi-motion img,
+.ploomi-inner .ploomi-motion video {
+  border-radius: 0;
+}
+.ploomi-inner .ip-article .ip-date {
+  display: inline-block;
+  margin-bottom: .625rem;
+  color: var(--muted);
+}
+.ploomi-inner .ip-article .ip-after-article { margin-top: clamp(2rem, 4vw, 3.5rem); }
+.ploomi-inner .ip-faq p { max-width: 65ch; }
+.ploomi-inner main :is(.ip-intro,.guide-lead) p { max-width: 57ch; }
+
+@media (min-width: 850px) {
+  .ploomi-inner .ip-shell > .ip-intro:has(+ .ip-faq),
+  .ploomi-inner .ip-shell > .ip-intro:has(+ .ip-journal-list) {
+    position: relative;
+    min-height: 12rem;
+    padding: 1rem 30% 1.5rem 0;
+    margin-bottom: 2rem;
+  }
+  .ploomi-inner .ip-shell > .ip-intro:has(+ .ip-faq)::after,
+  .ploomi-inner .ip-shell > .ip-intro:has(+ .ip-journal-list)::after {
+    content: "";
+    position: absolute;
+    right: 3%;
+    top: 0;
+    width: 21%;
+    height: 100%;
+    background: url("/assets/identity/bloom-light.svg") center / contain no-repeat;
+    pointer-events: none;
+  }
+  .ploomi-inner .ip-shell > .ip-intro:has(+ .ip-journal-list)::after {
+    background-image: url("/assets/identity/motion/workshop.webp");
+    mix-blend-mode: multiply;
+  }
+  .ploomi-inner .ip-faq {
+    max-width: 56rem;
+  }
+}
+@media (max-width: 740px) {
+  .ploomi-inner .ip-product-art { width: min(100%, 23rem); }
+  .ploomi-inner .ip-crumb { margin-bottom: 1.5rem; }
+  .ploomi-inner .ip-range-card .ip-reveal-art { padding: .65rem; }
+  .ploomi-inner .ip-article h1 { font-size: clamp(2.1rem, 8vw, 3.2rem); }
+}
+@media (forced-colors: active) {
+  .ploomi-inner main select { appearance: auto; background-image: none; }
+  .ploomi-inner main :is(.ip-button,.pc-btn,.bc-quote) { border: 1px solid ButtonText; }
+}

@@ -1,18 +1,7 @@
 # Ploomi Coffee by Bermito
 
-The horizontal wordmark, stacked wordmark and unequal two-O symbol use the approved drawing. Keep their proportions and clear space. Use espresso on a light surface and white over the roasting film. The browser icon pairs the two-O symbol with orchid.
+The active site lives at the repository root. The identity assets, shared header styles and interaction scripts are in `assets/identity/`. Use the supplied wordmark vectors and keep their proportions. Ink Purple (#703E86) is the primary logo and action colour, Soft Orchid (#B388C6) fills the flowering ring, Warm Paper (#FAF6EF) is the main surface, and Espresso (#57392E) is the reading colour. Rubik Regular and Bold are provided under their included licence.
 
-## Website colours
+On an ordinary first home visit, the small O holds while the large O opens on purple. The reveal can be skipped immediately by interacting and its visibility is time-limited independently of video loading. The navigation reverses over the roasting footage and switches to ink on paper beyond the hero. The compact two-O favicon has light and dark versions.
 
-| Pair | Main use |
-|---|---|
-| Orchid #B98DCC and pistachio #DDF2D3 | Brand accents, selection and enquiries |
-| Butter #F5EFB1 and espresso #57392E | Buying guidance, calculators and primary actions |
-| Periwinkle #BBCDFD and olive #9B9B1F | Equipment and editorial details |
-| Burnt orange #DB6616 and warm grey #C8C3C5 | Small highlights and supporting surfaces |
-
-Use white space around colourful illustrations. Use dark text for small labels on light surfaces. Reserve the pale colour pairings for fills and decoration. Each coffee is identified by its name, so the list of blends can grow.
-
-## Illustration and motion
-
-The twelve website scenes use fine dark contours, flat saturated colours, light print grain and one short action per scene. Serve responsive WebP posters and muted 2.4-second clips. Respect motion and data-saving preferences. The original mark and typography stay independent of the illustration palette.
+Reuse the approved object illustrations. Each scene has a lightweight still. Keep the still available for reduced motion, data saving and video playback failures. Preserve the wholesale forms, blend selection, location queries and buyer's reviewed message when updating the design.
