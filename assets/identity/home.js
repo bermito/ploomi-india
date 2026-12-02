@@ -7,48 +7,46 @@
   const portrait = window.matchMedia('(max-aspect-ratio: 4/5)');
   const narrow = window.matchMedia('(max-width: 650px)');
   const connection = navigator.connection;
-  const lowMotion = () => reduce.matches || !!connection?.saveData;
+  const motionKey = 'ploomi:background-motion';
   const hero = page.querySelector('[data-ploomi-hero]');
   const film = page.querySelector('.ph-hero-film');
-  const toggle = page.querySelector('.ph-film-toggle');
-  const savedKey = 'ploomi.roast.paused';
-  let pausedByVisitor = false;
-  try { pausedByVisitor = sessionStorage.getItem(savedKey) === 'true'; } catch {}
+  const toggle = document.querySelector('[data-background-motion]');
+  let visitorMotionOff = false;
+  try {
+    const saved = localStorage.getItem(motionKey);
+    visitorMotionOff = saved === 'off' || (saved === null && sessionStorage.getItem('ploomi.roast.paused') === 'true');
+  } catch {}
+  const deviceMotionOff = () => reduce.matches || !!connection?.saveData;
+  const lowMotion = () => visitorMotionOff || deviceMotionOff();
   let heroVisible = true;
-  let videoVersion = 0;
   const heroSource = () => base + (portrait.matches ? 'hero-mobile.mp4' : 'hero-desktop.mp4');
 
   function renderToggle() {
-    const paused = film.paused;
-    toggle.classList.toggle('is-paused', paused);
-    toggle.setAttribute('aria-label', paused ? 'Play roasting film' : 'Pause roasting film');
-    toggle.querySelector('.ph-film-label').textContent = paused ? 'Play film' : 'Pause film';
+    toggle.hidden = false;
+    toggle.disabled = deviceMotionOff();
+    toggle.setAttribute('aria-checked', String(!lowMotion()));
+    toggle.querySelector('[data-motion-state]').textContent = deviceMotionOff() ? 'Off (device setting)' : visitorMotionOff ? 'Off' : 'On';
+    if (toggle.disabled) toggle.setAttribute('aria-description', 'Motion is off in your device settings.');
+    else toggle.removeAttribute('aria-description');
   }
   function updateHero() {
-    const version = ++videoVersion;
     if (lowMotion()) {
-      toggle.hidden = true;
       film.pause();
       film.classList.remove('is-playing');
       if (film.hasAttribute('src')) { film.removeAttribute('src'); film.load(); }
       return;
     }
-    toggle.hidden = false;
+    if (!heroVisible || document.hidden) { film.pause(); return; }
     const src = heroSource();
     if (film.getAttribute('src') !== src) {
       film.pause(); film.classList.remove('is-playing'); film.src = src;
     }
-    if (pausedByVisitor || !heroVisible || document.hidden) { film.pause(); renderToggle(); return; }
-    film.play().catch(() => { if (version === videoVersion) renderToggle(); });
+    film.play().catch(() => {});
   }
-  film.addEventListener('playing', () => { film.classList.add('is-playing'); renderToggle(); });
-  film.addEventListener('pause', renderToggle);
-  film.addEventListener('error', () => { if (film.getAttribute('src')) { toggle.hidden = true; film.classList.remove('is-playing'); } });
-  toggle.addEventListener('click', () => {
-    pausedByVisitor = !film.paused;
-    try { sessionStorage.setItem(savedKey, String(pausedByVisitor)); } catch {}
-    updateHero();
+  film.addEventListener('playing', () => {
+    if (!lowMotion()) film.classList.add('is-playing');
   });
+  film.addEventListener('error', () => film.classList.remove('is-playing'));
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; updateHero(); }).observe(hero);
   }
@@ -160,7 +158,19 @@
   }
   followHash();
   window.addEventListener('hashchange',followHash);
-  function refreshMotion() { updateHero();scenes.forEach(advanceScene); }
+  function refreshMotion() { renderToggle(); updateHero(); scenes.forEach(advanceScene); }
+  toggle.addEventListener('click', () => {
+    if (deviceMotionOff()) return;
+    visitorMotionOff = !visitorMotionOff;
+    try { localStorage.setItem(motionKey, visitorMotionOff ? 'off' : 'on'); } catch {}
+    refreshMotion();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key !== motionKey) return;
+    visitorMotionOff = event.newValue === 'off';
+    refreshMotion();
+  });
+  renderToggle();
   document.addEventListener('visibilitychange',refreshMotion);
   reduce.addEventListener('change',refreshMotion);
   connection?.addEventListener?.('change',refreshMotion);

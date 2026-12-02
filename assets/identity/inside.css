@@ -78,7 +78,7 @@ body.ploomi-inner {
 .ploomi-inner main :is(section,details,div,form,header,nav)[id],
 .ploomi-inner main [tabindex="-1"] { scroll-margin-top: 6.5rem; }
 
-/* The range reads as three printed tasting cards. Product drawings remain in their original colours. */
+/* The same illustrated café scenes identify each blend in the range and on its detail page. */
 .ploomi-inner .ip-range { gap: clamp(1.2rem, 3vw, 2.5rem); }
 .ploomi-inner .ip-range-card {
   position: relative;
@@ -95,17 +95,19 @@ body.ploomi-inner {
   font-size: clamp(1.25rem, 2.5vw, 1.85rem);
   letter-spacing: -.045em;
 }
+.ploomi-inner .ip-sample-status { margin-top: .3rem; color: var(--pl-ink); font-size: .9rem; }
+.ploomi-inner .ip-coffee-art { mix-blend-mode: multiply; }
 .ploomi-inner .ip-reveal-art,
 .ploomi-inner .ip-product-art {
   background: var(--pl-pistachio-wash);
   border-radius: .65rem;
 }
 .ploomi-inner .ip-range-card:nth-child(2) .ip-reveal-art,
-.ploomi-inner .ip-product-art:has(img[src*="tiramisu"]) {
+.ploomi-inner .ip-product-art[data-profile="tiramisu"] {
   background: var(--pl-orchid-wash);
 }
 .ploomi-inner .ip-range-card:nth-child(3) .ip-reveal-art,
-.ploomi-inner .ip-product-art:has(img[src*="christmas"]) {
+.ploomi-inner .ip-product-art[data-profile="christmas"] {
   background: var(--pl-butter);
 }
 .ploomi-inner .ip-product-art {

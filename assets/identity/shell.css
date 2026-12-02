@@ -55,7 +55,7 @@ html{scroll-padding-block-start:calc(var(--pl-header-h) + 16px)}
 .pl-footer-group li a{display:inline-block;padding:.34rem 0;font-size:.95rem;color:var(--pl-fg)}
 .pl-site-footer a:hover{text-decoration:underline;text-underline-offset:.23em}
 .pl-footer-base{margin-top:clamp(2.5rem,5vw,5.5rem);border-top:1px solid #ffffff4d;padding-top:1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.86rem}
-@media(max-width:58rem){
+@media(max-width:61rem){
   .pl-header-row{justify-content:space-between}
   .pl-desktop-nav,.pl-header-row .pl-header-enquiry{display:none}
   .pl-menu{display:block;margin:0}

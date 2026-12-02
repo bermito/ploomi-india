@@ -3,12 +3,13 @@
   if (!header) return;
   const menu = header.querySelector('[data-site-menu]');
   const trigger = menu.querySelector('summary');
-  const mobile = matchMedia('(max-width:58rem)');
+  const mobile = matchMedia('(max-width:61rem)');
   const normalize = path => path.replace(/\/index\.html$/, '/').replace(/\/+$/, '') || '/';
   const here = normalize(location.pathname);
 
   for (const link of header.querySelectorAll('nav a[href]')) {
-    if (normalize(new URL(link.href, location.href).pathname) === here) link.setAttribute('aria-current','page');
+    const target = new URL(link.href, location.href);
+    if (!target.hash && normalize(target.pathname) === here) link.setAttribute('aria-current','page');
   }
 
   function closeMenu(restoreFocus = false) {
