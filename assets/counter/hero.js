@@ -6,22 +6,24 @@
   if (!header || !hero) return;
 
   const film = hero.querySelector('.hero-film');
-  const toggle = hero.querySelector('.hero-film-toggle');
+  const toggle = header.querySelector('.hero-film-toggle');
   const label = toggle.querySelector('.film-control-label');
   const portrait = window.matchMedia('(orientation: portrait)');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let wantsPlayback = !motion.matches;
+  const dataSaver = window.matchMedia('(prefers-reduced-data: reduce)');
+  const allowsAutoplay = () => !motion.matches && !dataSaver.matches && !navigator.connection?.saveData;
+  let wantsPlayback = allowsAutoplay();
   let inView = true;
   let failedSource = null;
 
   function setControl(playing) {
     toggle.classList.toggle('is-playing', playing);
-    label.textContent = playing ? 'Pause film' : 'Play film';
+    label.textContent = playing ? 'Pause background film' : 'Play background film';
   }
 
   function refreshFilm() {
     const source = portrait.matches ? film.dataset.portrait : film.dataset.landscape;
-    toggle.hidden = !film.canPlayType('video/mp4') || source === failedSource;
+    toggle.hidden = !inView || !film.canPlayType('video/mp4') || source === failedSource;
     if (film.getAttribute('src') !== source) {
       film.classList.remove('has-frame');
       if (film.hasAttribute('src')) {
@@ -69,10 +71,13 @@
     wantsPlayback = film.paused;
     refreshFilm();
   });
-  motion.addEventListener('change', () => {
-    wantsPlayback = !motion.matches;
+  function updatePreference() {
+    wantsPlayback = allowsAutoplay();
     refreshFilm();
-  });
+  }
+  motion.addEventListener('change', updatePreference);
+  dataSaver.addEventListener('change', updatePreference);
+  navigator.connection?.addEventListener('change', updatePreference);
   portrait.addEventListener('change', refreshFilm);
   document.addEventListener('visibilitychange', refreshFilm);
   window.addEventListener('scroll', refreshPosition, { passive: true });

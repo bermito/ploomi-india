@@ -1,18 +1,18 @@
-# Approved Ploomi logo set
+# Ploomi Coffee by Bermito
 
-Approved by the user on 15 November 2026. These three compositions are the canonical brand artwork. Preserve the original paths, unequal O sizes, relative spacing and blue #0A2F9A. Change only display dimensions, uniformly and without cropping.
+The horizontal wordmark, stacked wordmark and unequal two-O symbol use the approved drawing. Keep their proportions and clear space. Use espresso on a light surface and white over the roasting film. The browser icon pairs the two-O symbol with orchid.
 
-## Website placement
+## Website colours
 
-- Horizontal logo: shared header, 320 px on large desktop, 280 px on tablet and mobile where space allows, reduced proportionally at narrow widths.
-- Stacked logo: footer, About page and illustrated concept packaging.
-- Two-O symbol: SVG favicon, multi-resolution ICO fallback, and Apple touch icon.
+| Pair | Main use |
+|---|---|
+| Orchid #B98DCC and pistachio #DDF2D3 | Brand accents, selection and enquiries |
+| Butter #F5EFB1 and espresso #57392E | Buying guidance, calculators and primary actions |
+| Periwinkle #BBCDFD and olive #9B9B1F | Equipment and editorial details |
+| Burnt orange #DB6616 and warm grey #C8C3C5 | Small highlights and supporting surfaces |
 
-The logo originals are copied unchanged. The Apple touch PNG places the approved symbol on white for home-screen visibility. `logo.svg` and `favicon.svg` remain updated compatibility aliases.
+Use white space around colourful illustrations. Use dark text for small labels on light surfaces. Reserve the pale colour pairings for fills and decoration. Each coffee is identified by its name, so the list of blends can grow.
 
-## Approved file hashes
+## Illustration and motion
 
-- `dist/assets/ploomi-horizontal.svg` — SHA256 `4aec32c91875c1cbbfdc6364ec5f5efe970cddc2a5e3cb9fd84cca93873d374a`
-- `dist/assets/ploomi-stacked.svg` — SHA256 `5cefc1d0a2fadf11ca071377a42469aa6be2b4fab9aa2c64e42ec7fb5e4b444b`
-- `dist/assets/ploomi-two-o.svg` — SHA256 `70947f2921ce293365a2e1544f6ace83fb0fa632fca8839dcb7cdec5ff3587a5`
-- `dist/favicon.ico` — SHA256 `a5636382cdbebe4f847e87329ca0c6192a136955f339e5d01feec97e0195752d`
+The twelve website scenes use fine dark contours, flat saturated colours, light print grain and one short action per scene. Serve responsive WebP posters and muted 2.4-second clips. Respect motion and data-saving preferences. The original mark and typography stay independent of the illustration palette.

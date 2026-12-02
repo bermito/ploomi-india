@@ -1,0 +1,64 @@
+.ploomi-footer {
+  --pf-paper: #fffaf4;
+  --pf-muted: #e3d6cf;
+  --pf-line: #735d56;
+  --pf-orchid: #e8cef0;
+  box-sizing: border-box;
+  background: #35241f;
+  color: var(--pf-paper);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: left;
+  margin: 0;
+  padding: 0;
+}
+.ploomi-footer *, .ploomi-footer *::before, .ploomi-footer *::after { box-sizing: border-box; }
+.ploomi-footer .pf-inner { width: min(100% - clamp(2.5rem, 8vw, 8rem), 75rem); margin-inline: auto; }
+.ploomi-footer .pf-top {
+  display: grid;
+  grid-template-columns: minmax(14rem, 1.12fr) minmax(0, 2.25fr);
+  gap: clamp(2rem, 5vw, 6rem);
+  align-items: start;
+  padding-block: clamp(2.75rem, 5vw, 5rem) clamp(2.5rem, 4vw, 4rem);
+}
+.ploomi-footer a { color: inherit; text-decoration: none; }
+.ploomi-footer a:focus-visible, .ploomi-footer summary:focus-visible { outline: 3px solid var(--pf-orchid); outline-offset: 4px; border-radius: 2px; }
+.ploomi-footer a:hover { color: var(--pf-orchid); text-decoration: underline; text-underline-offset: .22em; }
+.ploomi-footer .pf-logo { display: inline-flex; vertical-align: middle; }
+.ploomi-footer .pf-logo img { display: block; width: clamp(10.5rem, 16vw, 13.5rem); height: auto; filter: brightness(0) invert(96%) sepia(6%) saturate(330%) hue-rotate(332deg) brightness(104%); }
+.ploomi-footer .pf-brand p { max-width: 30ch; margin: 1.15rem 0 1.35rem; line-height: 1.5; font-size: 1rem; color: var(--pf-muted); }
+.ploomi-footer .pf-contact { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; }
+.ploomi-footer .pf-contact a, .ploomi-footer .pf-email { display: inline-flex; min-height: 2.75rem; align-items: center; }
+.ploomi-footer .pf-contact > a { font-size: .9375rem; font-weight: 600; }
+.ploomi-footer .pf-contact-link { padding: .5rem .95rem; border-radius: 999px; background: var(--pf-orchid); color: #392635; }
+.ploomi-footer .pf-contact-link:hover { background: #edf4e4; color: #392635; text-decoration: none; }
+.ploomi-footer .pf-email { color: var(--pf-muted); font-size: .9375rem; }
+.ploomi-footer .pf-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 3.25rem); padding: 0; margin: 0; align-items: start; }
+.ploomi-footer .pf-group { display: block; border: 0; background: transparent; margin: 0; padding: 0; border-radius: 0; }
+.ploomi-footer .pf-group summary { font: inherit; font-weight: 700; color: var(--pf-paper); font-size: 1.0625rem; display: flex; align-items: center; gap: .75rem; list-style: none; cursor: pointer; min-height: 2.75rem; padding: 0; }
+.ploomi-footer .pf-group summary::-webkit-details-marker { display: none; }
+.ploomi-footer .pf-group summary::after { content: ''; flex: 0 0 auto; width: .43rem; height: .43rem; border: solid var(--pf-muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.ploomi-footer .pf-group[open] summary::after { transform: rotate(225deg); }
+.ploomi-footer .pf-group ul { display: block; padding: 0; margin: .45rem 0 0; list-style: none; color: var(--pf-muted); }
+.ploomi-footer .pf-group li { margin: 0; padding: 0; }
+.ploomi-footer .pf-group li a { display: inline-flex; align-items: center; min-height: 2.625rem; line-height: 1.35; font-size: 1rem; }
+.ploomi-footer .pf-base { border-top: 1px solid var(--pf-line); padding-block: .875rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; column-gap: 2rem; color: var(--pf-muted); font-size: .875rem; }
+.ploomi-footer .pf-base a { min-height: 2.75rem; display: inline-flex; align-items: center; }
+@media (min-width: 80rem) {
+  .ploomi-footer .pf-group li a { min-height: 2.4rem; }
+}
+@media (max-width: 58rem) {
+  .ploomi-footer .pf-top { grid-template-columns: 1fr; gap: 2.25rem; }
+  .ploomi-footer .pf-brand p { max-width: 39ch; }
+}
+@media (max-width: 40rem) {
+  .ploomi-footer .pf-inner { width: calc(100% - 2.5rem); }
+  .ploomi-footer .pf-top { gap: 1.65rem; padding-block: 2.75rem 0; }
+  .ploomi-footer .pf-links { grid-template-columns: 1fr; gap: 0; }
+  .ploomi-footer .pf-group { border-top: 1px solid var(--pf-line); }
+  .ploomi-footer .pf-group summary { justify-content: space-between; min-height: 3.5rem; padding-inline-end: .2rem; }
+  .ploomi-footer .pf-group ul { margin: 0 0 1rem; }
+  .ploomi-footer .pf-group li a { min-height: 2.75rem; }
+  .ploomi-footer .pf-base { padding-block: 1rem; gap: 0 1.1rem; }
+}

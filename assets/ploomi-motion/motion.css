@@ -1,0 +1,24 @@
+.ploomi-motion {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin: 0;
+}
+
+.ploomi-motion > img,
+.ploomi-motion > video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+.ploomi-motion > video {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ploomi-motion > video[hidden] { display: none; }

@@ -10,7 +10,7 @@
   const shots = {fast:'If the same dose reaches your usual yield early, try a small move finer and taste the next shot.', slow:'If your usual yield takes longer, check the dose and distribution first. Try a small move coarser and taste again.'};
   const machines = {filter:'How many filter coffees go out in your busiest hour? We’ll talk through batch size, holding time and counter space.', espresso:'How many milk drinks do you serve at once? We’ll talk through machine size, grinder and counter layout.'};
   const params = new URLSearchParams(location.search);
-  const state = {tab:'coffee',blend:params.get('blend') === 'tiramisu' ? 'tiramisu' : 'house',serve:params.get('serve') === 'milk' ? 'milk' : 'black',pour:'dot',shot:'fast',machine:'filter'};
+  const state = {tab:'coffee',blend:params.get('blend') === 'tiramisu' ? 'tiramisu' : 'house',serve:params.get('serve') === 'milk' ? 'milk' : 'black',pour:'heart',shot:'fast',machine:'filter'};
   let planned = false;
   const rateByBlend = {house:'',tiramisu:''};
   const weight = $('#weight'), dose = $('#dose'), rate = $('#rate');
@@ -20,29 +20,26 @@
   const fieldValue = el => el.validity.valid && el.value.trim() && Number.isFinite(el.valueAsNumber) ? el.valueAsNumber : null;
   const $scene = name => $('.scene-'+name);
   let activeTrigger = null;
-  let trainingTimers = [];
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   function selectButtons(attribute,value) {
     all('[data-'+attribute+']').forEach(button => button.setAttribute('aria-pressed',String(button.getAttribute('data-'+attribute) === value)));
   }
-  function animateOnce(el,cls) {
-    if (!el || reduced.matches) return;
-    el.classList.remove(cls);
-    void el.offsetWidth;
-    el.classList.add(cls);
-  }
-  async function loadLayers(name) {
+  function setStudy(name, caption, closeup) {
     const scene = $scene(name);
-    if (!scene || scene.dataset.loading) return;
-    scene.dataset.loading='true';
-    try {
-      await Promise.all(Array.from(scene.querySelectorAll('[data-layer]'), img => new Promise((ok,fail)=>{
-        img.onload = ok;
-        img.onerror = fail;
-        img.src = 'assets/counter/'+img.dataset.layer+'.webp';
-      })));
-      scene.classList.add('layered');
-    } catch { delete scene.dataset.loading; }
+    document.querySelector('[data-art-caption="' + name + '"]').textContent = caption;
+    const detail = scene.querySelector('.pc-closeup');
+    if (detail) {
+      if (closeup) {
+        const descriptions = {
+          dot:'A close view of the first cup with a round milk dot.',
+          drop:'A close view of the middle cup with a teardrop-shaped milk pour.',
+          espresso:'A close view of the espresso machine and grinder.'
+        };
+        detail.querySelector('img').alt = descriptions[closeup];
+      }
+      detail.hidden = !closeup;
+      scene.querySelector('.ploomi-motion').hidden = Boolean(closeup);
+      scene.dataset.focus = closeup || '';
+    }
   }
   function calculate() {
     const kg = fieldValue(weight), grams = fieldValue(dose), price = fieldValue(rate);
@@ -59,44 +56,29 @@
     if (kg>0) fallback.set('kg',String(kg));
     $('[data-enquire="coffee"]').href='samples/?'+fallback;
   }
-  function updateCoffee(lift) {
+  function updateCoffee() {
     profiles.forEach(p=>{p.hidden=p.dataset.profile!==state.blend;});
     all('[data-taste]').forEach(p=>{p.hidden=p.dataset.taste!==state.serve;});
     selectButtons('blend',state.blend);
     selectButtons('serve',state.serve);
-    if(lift) $scene('drawer').dataset.picked=state.blend;
+    setStudy('drawer',blends[state.blend]);
     $('#blend-guide').href='coffees/'+state.blend+'/';
     rate.value=rateByBlend[state.blend];
     calculate();
   }
-  function drawPour(value,move) {
+  function drawPour(value) {
     state.pour=value;
     selectButtons('pour',value);
-    $scene('training').dataset.pour=value;
+    setStudy('training', {dot:'Dot',drop:'Drop',heart:'Heart'}[value], value==='heart' ? '' : value);
     $('#pour-tip').textContent=pours[value];
-    if(move) animateOnce($scene('training'),'pouring');
   }
-  function stopTraining() {
-    trainingTimers.forEach(id=>clearTimeout(id));
-    trainingTimers=[];
-  }
-  function changeTab(name,move=false) {
+  function changeTab(name) {
     if(!knownTabs.includes(name)) name='coffee';
-    stopTraining();
     state.tab=name;
     tabs.forEach(link=>{
       const active=link.dataset.tab===name, panel=document.getElementById(link.dataset.tab);
       link.setAttribute('aria-selected',String(active)); link.tabIndex=active?0:-1; panel.hidden=!active;
     });
-    const art = name==='coffee'?'drawer':name;
-    loadLayers(art);
-    if(name==='training' && move) {
-      drawPour('dot',true);
-      if(!reduced.matches) {
-        trainingTimers.push(setTimeout(()=>drawPour('drop',true),600),setTimeout(()=>drawPour('heart',true),1200));
-      }
-    }
-    if(name==='support' && move) animateOnce($scene('support'),'moved');
   }
   function followHash() {
     let name=location.hash.slice(1).replace(/^offer-/,'');
@@ -111,7 +93,7 @@
     link.setAttribute('role','tab');link.setAttribute('aria-controls',key);
     panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',link.id);panel.tabIndex=0;
     function select() {
-      changeTab(key,true);
+      changeTab(key);
       try { history.replaceState(null,'',location.pathname+location.search+'#'+key); } catch {}
     }
     link.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();select();});
@@ -120,15 +102,15 @@
       if(next===undefined)return;e.preventDefault();tabs[next].click();tabs[next].focus();
     });
   });
-  all('[data-blend]').forEach(b=>b.addEventListener('click',()=>{state.blend=b.dataset.blend;updateCoffee(true);}));
-  all('[data-serve]').forEach(b=>b.addEventListener('click',()=>{state.serve=b.dataset.serve;updateCoffee(false);}));
-  all('[data-pour]').forEach(b=>b.addEventListener('click',()=>{stopTraining();drawPour(b.dataset.pour,true);}));
+  all('[data-blend]').forEach(b=>b.addEventListener('click',()=>{state.blend=b.dataset.blend;updateCoffee();}));
+  all('[data-serve]').forEach(b=>b.addEventListener('click',()=>{state.serve=b.dataset.serve;updateCoffee();}));
+  all('[data-pour]').forEach(b=>b.addEventListener('click',()=>{drawPour(b.dataset.pour);}));
   all('[data-shot]').forEach(b=>b.addEventListener('click',()=>{
-    state.shot=b.dataset.shot;selectButtons('shot',state.shot);$scene('support').dataset.shot=state.shot;
-    $('#shot-tip').textContent=shots[state.shot];animateOnce($scene('support'),'moved');
+    state.shot=b.dataset.shot;selectButtons('shot',state.shot);setStudy('support',b.textContent);
+    $('#shot-tip').textContent=shots[state.shot];
   }));
   all('[data-machine]').forEach(b=>b.addEventListener('click',()=>{
-    state.machine=b.dataset.machine;selectButtons('machine',state.machine);$scene('equipment').dataset.machine=state.machine;
+    state.machine=b.dataset.machine;selectButtons('machine',state.machine);setStudy('equipment',b.textContent,state.machine==='espresso'?'espresso':'');
     $('#machine-tip').textContent=machines[state.machine];
   }));
   [weight,dose,rate].forEach(field=>field.addEventListener('input',()=>{
@@ -172,10 +154,8 @@
   message.addEventListener('input',refreshDraftLinks);
   if(params.has('kg')){const n=Number(params.get('kg'));if(n>0 && n<=10000){weight.value=String(n);planned=true;}}
   document.body.classList.add('pc-enhanced');
-  drawPour('dot',false);
-  $scene('equipment').dataset.machine='filter';
-  $scene('support').dataset.shot='fast';
-  updateCoffee(false);
+  drawPour('heart');
+  updateCoffee();
   followHash();
   window.addEventListener('hashchange',followHash);
 })();
