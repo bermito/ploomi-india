@@ -1,0 +1,39 @@
+/* Article artwork and the links that connect each illustration to its reader tool. */
+.pa-cover {
+  margin: clamp(1.3rem, 3vw, 2.15rem) 0;
+}
+.pa-cover > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  border-radius: .7rem;
+  background: #f0e6ef;
+}
+.pa-cover figcaption {
+  display: flex;
+  justify-content: flex-end;
+  padding: .15rem .1rem 0;
+}
+.pa-cover figcaption a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #683d7d;
+  font-weight: 600;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+.journal-cards.pa-gallery {
+  row-gap: clamp(2rem, 4.5vw, 4.25rem);
+}
+.pa-gallery .journal-card img {
+  aspect-ratio: 8/5;
+  border-radius: .65rem;
+  background: #f0e6ef;
+}
+.pa-gallery .journal-card h2 {
+  margin: 0;
+  text-wrap: pretty;
+}
+.pa-widget { scroll-margin-top: 6rem; min-width: 0; }

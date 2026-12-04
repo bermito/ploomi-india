@@ -22,3 +22,7 @@ All three files are JPEGs, downloaded without image modifications. They were vie
 ## Ploomi Journal, 4 December 2026
 
 The three pictures in `assets/journal-guides/` are original AI-generated editorial illustrations in photographic style. The espresso machine is generic. The pouch and café scenes do not depict a named product or client. Each picture has 600 px and 1500 px WebP variants.
+
+## Ploomi Journal illustrated guides
+
+The nine editorial covers in `assets/journal-atlas/` are original AI-generated screenprint-style illustrations commissioned for the Journal. Each has a 1200 px and 576 px WebP edition. The interactive diagrams were created for the individual articles.

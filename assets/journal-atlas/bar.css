@@ -1,0 +1,149 @@
+.pa-widget.pa-bar {
+  --bar-ink: #432940;
+  --bar-plum: #663877;
+  --bar-paper: #fffaf2;
+  --bar-line: #d9c7d5;
+  box-sizing: border-box;
+  width: 100%;
+  margin: clamp(1.75rem, 5vw, 3.25rem) 0;
+  padding: clamp(1rem, 3.5vw, 1.875rem);
+  border: 1px solid var(--bar-line);
+  border-radius: 1.15rem;
+  color: var(--bar-ink);
+  background: #f7f1f5;
+  break-inside: avoid;
+}
+.pa-bar *, .pa-bar *::before, .pa-bar *::after { box-sizing: border-box; }
+.pa-bar .pb-title {
+  max-width: 25ch;
+  margin: 0 0 .35rem;
+  color: var(--bar-ink);
+  font-size: clamp(1.45rem, 4vw, 2rem);
+  line-height: 1.08;
+  letter-spacing: -.04em;
+}
+.pa-bar .pb-instruction, .pa-bar .pb-summary, .pa-bar .pb-profile {
+  margin: 0;
+  color: var(--bar-ink);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.pa-bar .pb-controls[hidden], .pa-bar [data-pb-panel][hidden] { display: none !important; }
+.pa-bar .pb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .375rem;
+  margin: 1rem 0;
+}
+.pa-bar button.pb-choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 2.75rem;
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: .5rem .86rem;
+  border: 1px solid #a88da5;
+  border-radius: 2rem;
+  color: var(--bar-ink);
+  background: var(--bar-paper);
+  box-shadow: none;
+  font-family: inherit;
+  font-size: .925rem;
+  font-weight: 650;
+  line-height: 1.18;
+  cursor: pointer;
+  white-space: normal;
+}
+.pa-bar button.pb-choice[aria-pressed="true"] {
+  border-color: var(--bar-plum);
+  color: white;
+  background: var(--bar-plum);
+}
+.pa-bar button.pb-choice:focus-visible {
+  outline: .18rem solid var(--bar-ink);
+  outline-offset: .16rem;
+}
+@media (hover: hover) {
+  .pa-bar .pb-choice[aria-pressed="false"]:hover { background: #eee1ed; }
+}
+.pa-bar .pb-result {
+  min-width: 0;
+  overflow: hidden;
+  margin: .9rem 0 0;
+  border: 1px solid var(--bar-line);
+  border-radius: .8rem;
+  background: var(--bar-paper);
+}
+.pa-bar .pb-symbols { position: absolute; overflow: hidden; width: 0; height: 0; }
+.pa-bar .pb-stage {
+  position: relative;
+  padding: clamp(.3rem, 1.8vw, .8rem) .5rem 0;
+  background: #ece1ec;
+  border-bottom: 1px solid #d5c3d0;
+}
+.pa-bar .pb-stage svg {
+  display: block;
+  width: 100%;
+  max-width: 33rem;
+  height: auto;
+  margin: auto;
+}
+.pa-bar .pb-stage-grind { background: #e5ecdf; }
+.pa-bar .pb-stage-switch { background: #f5e5d5; }
+.pa-bar .pb-ruler, .pa-bar .pb-ledge { stroke: #806077; fill: none; stroke-width: 1.25; }
+.pa-bar .pb-ledge { stroke-width: 2; }
+.pa-bar .pb-drawn {
+  stroke: #4f384d;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.pa-bar .pb-surface {
+  display: grid;
+  gap: .55rem;
+  padding: clamp(.75rem, 2.6vw, 1.35rem);
+  color: var(--bar-ink);
+}
+.pa-bar .pb-step-title { font-size: clamp(1.1rem, 3vw, 1.35rem); line-height: 1.22; }
+.pa-bar .pb-summary { max-width: 62ch; }
+.pa-bar .pb-profiles {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .7rem;
+  margin: .2rem 0;
+  padding: .75rem 0 0;
+  border-top: 1px solid var(--bar-line);
+}
+.pa-bar .pb-profile { font-size: .94rem; }
+.pa-bar .pb-profile strong { display: block; color: var(--bar-plum); }
+.pa-bar .pb-route {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  margin: 0 auto .2rem;
+  padding: 0 0 .5rem;
+  width: 100%;
+  max-width: 33rem;
+  list-style: none;
+  text-align: center;
+}
+.pa-bar .pb-route li {
+  margin: 0;
+  padding: 0 .15rem;
+  color: var(--bar-ink);
+  font-size: clamp(.83rem, 2.2vw, .96rem);
+  line-height: 1.2;
+  font-weight: 650;
+  overflow-wrap: break-word;
+}
+@media(max-width: 26rem) {
+  .pa-bar .pb-profiles { grid-template-columns: 1fr; }
+  .pa-bar .pb-profile strong { display: inline; margin-inline-end: .24rem; }
+  .pa-bar button.pb-choice { padding-inline: .68rem; }
+}
+@media print {
+  .pa-bar .pb-controls, .pa-bar .pb-instruction { display: none; }
+  .pa-widget.pa-bar { break-inside: avoid; border-radius: 0; }
+  .pa-bar .pb-stage { print-color-adjust: exact; }
+}

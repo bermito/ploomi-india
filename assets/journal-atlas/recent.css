@@ -1,0 +1,181 @@
+.pa-r-machine, .pa-r-label, .pa-r-weekly {
+  --pa-r-plum: #452d48;
+  --pa-r-line: #cabccc;
+  --pa-r-paper: #fcf8f0;
+  border: 1px solid var(--pa-r-line);
+  border-radius: 1.1rem;
+  background: var(--pa-r-paper);
+  color: var(--pa-r-plum);
+  padding: clamp(1rem, 3.2vw, 1.8rem);
+  margin: 2.25rem 0;
+  text-align: left;
+}
+.pa-widget [hidden] { display: none !important; }
+.pa-widget.pa-r-machine h2, .pa-widget.pa-r-label h2, .pa-widget.pa-r-weekly h2 {
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  margin: 0 0 .85rem;
+  line-height: 1.14;
+  letter-spacing: -.035em;
+  color: var(--pa-r-plum);
+}
+.pa-widget .pa-r-hint, .pa-widget .pa-r-note p {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #4b3f46;
+  max-width: 62ch;
+  margin: .35rem 0 0;
+}
+.pa-widget .pa-r-controls, .pa-widget .pa-r-stepper > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: .85rem 0;
+}
+.pa-widget .pa-r-controls button, .pa-widget .pa-r-stepper button {
+  appearance: none;
+  padding: .5rem 1rem;
+  min-height: 44px;
+  min-width: 44px;
+  margin: 0;
+  border: 1px solid #816c80;
+  border-radius: 2rem;
+  background: #fffcf5;
+  color: #442e48;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+.pa-widget .pa-r-controls button[aria-pressed="true"] { background: var(--pa-r-plum); color: #fff7ee; }
+.pa-widget .pa-r-stepper button:disabled { opacity: .45; cursor: default; }
+.pa-widget.pa-r-machine button:focus-visible, .pa-widget.pa-r-label button:focus-visible, .pa-widget.pa-r-weekly button:focus-visible {
+  outline: 3px solid #62367c;
+  outline-offset: 3px;
+  z-index: 2;
+}
+.pa-r-machine-stage, .pa-r-pouch-stage, .pa-r-shelf-stage {
+  position: relative;
+  background-color: #eee4ef;
+  background-image: radial-gradient(#795b7926 .7px, transparent .8px);
+  background-size: 5px 5px;
+  border-radius: .75rem;
+  overflow: hidden;
+  margin: 1rem 0;
+}
+.pa-r-machine-stage svg, .pa-r-shelf-stage svg {
+  display: block;
+  width: min(100%, 31rem);
+  height: auto;
+  margin: auto;
+}
+.pa-r-shelf-stage svg { width: min(100%, 28.5rem); }
+.pa-r-pouch-stage {
+  display: grid;
+  place-items: center;
+  min-height: 308px;
+  padding: .5rem;
+  background-color: #e3e8d5;
+}
+.pa-r-pouch {
+  position: relative;
+  width: 232px;
+  height: 289px;
+  max-width: 100%;
+  isolation: isolate;
+}
+.pa-r-pouch::after { content: ""; position: absolute; z-index: -1; background: #c7c2ae; left: 6%; bottom: 1%; width: 90%; height: 6%; border-radius: 100%; }
+.pa-r-pouch-drawing { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pa-r-pack-label {
+  position: absolute;
+  top: 31%; left: 16%; width: 62%; height: 55%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 3px 4px;
+  box-sizing: border-box;
+  background: #5c4066;
+  border: 1px solid #563750;
+  border-radius: 36% 36% 5% 5% / 12% 12% 3% 3%;
+}
+.pa-r-pack-label.pa-r-pack-back { border-radius: 3px; background: #eee6cb; border-color: #745c50; }
+.pa-widget .pa-r-print {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 44px;
+  width: 100%;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: #fffae7;
+  margin: 0;
+  padding: 4px 12px 4px 4px;
+  font-family: inherit;
+  font-size: .85rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  text-transform: none;
+  cursor: pointer;
+  letter-spacing: 0;
+}
+.pa-widget .pa-r-print:disabled { opacity: 1; cursor: default; }
+.pa-widget .pa-r-print.pa-r-name { font: 700 1.03rem/1.1 Georgia,serif; }
+.pa-widget .pa-r-print.pa-r-blend { color: #e4f1af; }
+.pa-widget .pa-r-pack-back .pa-r-print { color: #4b354a; }
+.pa-widget .pa-r-print:enabled::after {
+  content: ""; position: absolute; top: 50%; right: 4px; width: 6px; height: 6px; transform: translateY(-50%);
+  border-radius: 50%; background: currentColor;
+}
+.pa-widget .pa-r-print[aria-pressed="true"] { border-color: currentColor; border-style: dashed; }
+.pa-widget .pa-r-print:focus-visible { outline-color: #dc712e; outline-offset: 1px; }
+.pa-r-label[data-pa-face="back"] .pa-r-pouch-drawing { transform: scaleX(-1); }
+.pa-r-label[data-pa-face="back"] .pa-r-pack-label { left: 22%; }
+.pa-r-note { min-width: 0; }
+.pa-widget .pa-r-note strong { display: block; font-size: 1.15rem; line-height: 1.25; color: var(--pa-r-plum); }
+.pa-widget .pa-r-stepper {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .3rem 1rem; margin: 1rem 0; font-weight: 650;
+}
+.pa-widget .pa-r-stepper > div { align-items: center; margin: 0; }
+.pa-r-stepper output { min-width: 3.2ch; text-align: center; font-size: 1.12rem; font-variant-numeric: tabular-nums; }
+.pa-r-shelf-stage { background-color: #e9e4d5; }
+.pa-widget .pa-r-more {
+  display: block; width: fit-content; margin: -.1rem auto .75rem; border-radius: 2rem;
+  background: #534059; color: #fff8ea; font-size: .875rem; font-weight: 650; padding: .35rem .9rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pa-widget .pa-r-controls button { transition: background-color .16s ease, color .16s ease; }
+  .pa-r-label[data-pa-face] .pa-r-pack-label:not([hidden]) { animation: pa-r-unfold .25s ease both; }
+  @keyframes pa-r-unfold { from { transform: perspective(320px) rotateY(-14deg); opacity: .65; } to { transform: none; opacity: 1; } }
+}
+.pa-widget .pa-r-stock-key {
+  list-style: none;
+  padding: 0;
+  margin: .85rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 1.5rem;
+}
+.pa-widget .pa-r-stock-key li {
+  display: grid;
+  grid-template-columns: .8rem auto;
+  gap: .15rem .45rem;
+  align-items: center;
+  margin: 0;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+.pa-widget .pa-r-stock-key li::before {
+  content: "";
+  width: .75rem;
+  height: .75rem;
+  border: 1px solid #503c50;
+  border-radius: .15rem;
+  background: #ad89b6;
+}
+.pa-widget .pa-r-stock-key [data-pa-stock="tiramisu"]::before { background: #8faa78; }
+.pa-widget .pa-r-stock-key strong { font-size: .95rem; }
+.pa-widget .pa-r-stock-key span { grid-column: 2; }
+.pa-r-shelf-stage use[data-pa-stock-bag="tiramisu"] { color: #8faa78; }
