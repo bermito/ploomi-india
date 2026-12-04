@@ -1,4 +1,16 @@
 (() => {
+  const root = document.documentElement;
+  if (root.classList.contains('pl-arriving')) {
+    const events = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'focusin', 'pagehide'];
+    function dismissArrival() {
+      root.classList.remove('pl-arriving');
+      for (const name of events) window.removeEventListener(name, dismissArrival, true);
+      window.clearTimeout(deadline);
+    }
+    const deadline = window.setTimeout(dismissArrival, 750);
+    for (const name of events) window.addEventListener(name, dismissArrival, {capture:true, passive:true});
+  }
+
   const header = document.querySelector('[data-site-header]');
   if (!header) return;
   const menu = header.querySelector('[data-site-menu]');

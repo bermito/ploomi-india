@@ -1,37 +1,17 @@
 <!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wholesale Specialty Coffee for Cafés in India | Ploomi Coffee</title>
-<style>
-  html.pl-bloom-visit::before{content:"";position:fixed;inset:0;z-index:2147483646;pointer-events:none;background-color:#703e86;background-image:url("/assets/identity/bloom-loader.svg");background-position:center;background-repeat:no-repeat;background-size:clamp(108px,15vw,208px) auto;animation:pl-enter-coffee .28s cubic-bezier(.4,0,.2,1) 1.10s forwards}
-  @keyframes pl-enter-coffee{to{opacity:0;visibility:hidden}}
-  @media(prefers-reduced-motion:reduce){html.pl-bloom-visit::before{display:none}}
-  @media print{html.pl-bloom-visit::before{display:none}}
-</style>
 <script>
-(() => {
-  const root = document.documentElement;
-  if (!/^\/(?:index\.html)?$/.test(location.pathname)) return;
-  root.classList.add('pl-home-surface');
-  if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
-  const seen = 'ploomi:flowering-o:visited';
   try {
-    if (localStorage.getItem(seen) || localStorage.getItem('ploomi:background-motion') === 'off') return;
-    localStorage.setItem(seen, '1');
-  } catch {
-    try {
-      if (sessionStorage.getItem(seen)) return;
-      sessionStorage.setItem(seen, '1');
-    } catch { return; }
-  }
-  root.classList.add('pl-bloom-visit');
-  function reveal() {
-    root.classList.remove('pl-bloom-visit');
-    for (const event of ['pointerdown','keydown','wheel','pagehide']) window.removeEventListener(event, reveal, true);
-  }
-  for (const event of ['pointerdown','keydown','wheel','pagehide']) window.addEventListener(event, reveal, {capture:true, passive:true});
-  window.setTimeout(reveal, 1450);
-})();
-</script><meta name="description" content="Wholesale whole beans and ground specialty coffee for cafés, bakeries and hotels across India. Explore our blends, request a paid sample or get a wholesale quote."><link rel="canonical" href="https://www.ploomi.in/">
+    const motion = localStorage.getItem('ploomi:background-motion');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData &&
+        motion !== 'off' && (motion !== null || sessionStorage.getItem('ploomi.roast.paused') !== 'true')) {
+      document.documentElement.classList.add('pl-arriving');
+    }
+  } catch {}
+</script>
+
+<title>Wholesale Specialty Coffee for Cafés in India | Ploomi Coffee</title>
+<meta name="description" content="Wholesale whole beans and ground specialty coffee for cafés, bakeries and hotels across India. Explore our blends, request a paid sample or get a wholesale quote."><link rel="canonical" href="https://www.ploomi.in/">
 <meta name="theme-color" content="#703e86"><meta property="og:site_name" content="Ploomi Coffee by Bermito"><meta property="og:locale" content="en_IN"><meta property="og:type" content="website"><meta property="og:title" content="Wholesale Specialty Coffee for Cafés in India | Ploomi Coffee"><meta property="og:description" content="Wholesale whole beans and ground specialty coffee for cafés, bakeries and hotels across India. Explore our blends, request a paid sample or get a wholesale quote."><meta property="og:url" content="https://www.ploomi.in/"><meta property="og:image" content="https://www.ploomi.in/assets/counter/roast-desktop.webp"><meta property="og:image:alt" content="A close-up of roasted coffee beans"><meta name="twitter:card" content="summary_large_image">
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.ploomi.in/#organization", "name": "Ploomi Coffee by Bermito", "alternateName": "Ploomi Coffee", "url": "https://www.ploomi.in/", "logo": "https://www.ploomi.in/assets/identity/logo-stacked-ink.svg", "telephone": "+919847599828", "email": "hello@bermito.com", "description": "Wholesale-only specialty coffee brand based in Kozhikode, Kerala, supplying cafés and hospitality businesses.", "location": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Kozhikode", "addressRegion": "Kerala", "addressCountry": "IN"}}, "parentOrganization": {"@type": "Organization", "name": "Bermito Coffee Roasters", "url": "https://bermito.com/"}}, {"@type": "WebSite", "@id": "https://www.ploomi.in/#website", "name": "Ploomi Coffee by Bermito", "url": "https://www.ploomi.in/", "inLanguage": "en-IN", "publisher": {"@id": "https://www.ploomi.in/#organization"}}, {"@type": "WebPage", "@id": "https://www.ploomi.in/#page", "url": "https://www.ploomi.in/", "name": "Wholesale Specialty Coffee for Cafés in India | Ploomi Coffee", "description": "Wholesale whole beans and ground specialty coffee for cafés, bakeries and hotels across India. Explore our blends, request a paid sample or get a wholesale quote.", "isPartOf": {"@id": "https://www.ploomi.in/#website"}, "inLanguage": "en-IN"}, {"@type": "Service", "name": "Wholesale coffee supply and café support in India", "serviceType": "Wholesale roasted coffee beans, barista training, brewing support and equipment advice", "provider": {"@id": "https://www.ploomi.in/#organization"}, "areaServed": [{"@type": "State", "name": "Kerala"}, {"@type": "Country", "name": "India"}], "url": "https://www.ploomi.in/wholesale/"}]}</script>
@@ -56,7 +36,7 @@
 <header class="pl-site-header" data-site-header>
   <div class="pl-header-row">
     <a class="pl-home-link" href="/" aria-label="Ploomi Coffee by Bermito home">
-      <img src="/assets/identity/logo-horizontal-ink.svg" alt="Ploomi Coffee by Bermito" width="182" height="40" decoding="sync">
+      <img src="/assets/identity/logo-horizontal-ink.svg" alt="Ploomi Coffee by Bermito" width="176" height="38" decoding="sync">
     </a>
     <nav class="pl-desktop-nav" aria-label="Main navigation">
       <a href="/coffees/">Our coffees</a>
@@ -226,13 +206,13 @@
   </section>
 
   <section class="ph-orders" aria-labelledby="order-title">
-    <div class="ph-wrap ph-orders-grid"><div><p class="ph-eyebrow">Wholesale orders</p><h2 id="order-title">Plan your <br>first order.</h2><img class="ph-signoff-bloom" src="/assets/identity/bloom-dark.svg" width="108" height="74" alt="" loading="lazy" decoding="async"></div><div class="ph-order-copy"><p>Order the amount you need, as whole beans or ground for your brewer. Wholesale orders include a GST invoice and ship within 48 hours of confirmation.</p><p>Delivery is free for wholesale orders in Kerala. We quote freight for other states and paid samples.</p><div class="ph-actions"><a class="ph-button ph-button-paper" href="#weekly-order" id="supply-calculator">Calculate my weekly order</a><a class="ph-link ph-link-white" href="/contact/">Get a quote</a></div></div></div>
+    <div class="ph-wrap ph-orders-grid"><div><p class="ph-eyebrow">Wholesale orders</p><h2 id="order-title">Plan your <br>first order.</h2></div><div class="ph-order-copy"><p>Order the amount you need, as whole beans or ground for your brewer. Wholesale orders include a GST invoice and ship within 48 hours of confirmation.</p><p>Delivery is free for wholesale orders in Kerala. We quote freight for other states and paid samples.</p><div class="ph-actions"><a class="ph-button ph-button-paper" href="#weekly-order" id="supply-calculator">Calculate my weekly order</a><a class="ph-link ph-link-white" href="/contact/">Get a quote</a></div></div></div>
   </section>
 </main><footer class="pl-site-footer" aria-label="Ploomi Coffee">
   <div class="pl-footer-inner">
     <div class="pl-footer-body">
       <div class="pl-footer-intro">
-        <a href="/" aria-label="Ploomi Coffee by Bermito home" class="pl-footer-logo"><img src="/assets/identity/logo-stacked-white.svg" alt="Ploomi Coffee by Bermito" width="230" height="136" loading="lazy" decoding="async"></a>
+        <a href="/" aria-label="Ploomi Coffee by Bermito home" class="pl-footer-logo"><img src="/assets/identity/bloom-dark.svg" alt="" width="76" height="55" loading="lazy" decoding="async"></a>
         <p>Specialty coffee and hands-on support for cafés across India.</p>
         <a class="pl-footer-email" href="mailto:hello@bermito.com">hello@bermito.com</a>
         <a class="pl-footer-whatsapp" href="https://wa.me/919847599828">Chat on WhatsApp</a>

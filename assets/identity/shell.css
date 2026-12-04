@@ -1,7 +1,22 @@
 @font-face{font-family:"Ploomi UI";src:url("/assets/identity/rubik-regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:"Ploomi UI";src:url("/assets/identity/rubik-bold.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
-:root{--pl-header-h:80px;--pl-shell-gutter:clamp(1.25rem,5vw,5.5rem);--pl-shell-ink:#703e86;--pl-shell-paper:#faf6ef;--pl-shell-espresso:#57392e}
+:root{--pl-header-h:72px;--pl-wordmark-w:clamp(9.25rem,calc(8.5rem + 2.8vw),11rem);--pl-footer-mark-w:clamp(3.75rem,5.7vw,4.75rem);--pl-shell-gutter:clamp(1.25rem,5vw,5.5rem);--pl-shell-ink:#703e86;--pl-shell-orchid:#b388c6;--pl-shell-paper:#faf6ef;--pl-shell-espresso:#57392e}
 html{scroll-padding-block-start:calc(var(--pl-header-h) + 16px)}
+@media screen and (prefers-reduced-motion:no-preference) {
+  html.pl-arriving::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:2147483646;
+    pointer-events:none;
+    background:var(--pl-shell-orchid) url("/assets/identity/bloom-loader.svg") center / clamp(6rem,12vw,9.5rem) auto no-repeat;
+    animation:pl-reveal-page 160ms ease-out 480ms both;
+  }
+}
+@keyframes pl-reveal-page {
+  from { opacity:1; visibility:visible; }
+  to { opacity:0; visibility:hidden; }
+}
 .pl-site-header,.pl-site-footer,.pl-skip{font-family:"Ploomi UI",Rubik,sans-serif;font-weight:400;letter-spacing:normal;line-height:1.45;text-align:start}
 .pl-site-header *,.pl-site-footer *,.pl-skip{box-sizing:border-box}
 .pl-skip{position:fixed;z-index:2001;top:.5rem;left:.5rem;padding:.7rem 1rem;color:#fff;background:var(--pl-shell-ink);border:2px solid white;border-radius:.2rem;transform:translateY(-160%)}
@@ -10,7 +25,7 @@ html{scroll-padding-block-start:calc(var(--pl-header-h) + 16px)}
 .pl-header-row{position:relative;display:flex;align-items:center;gap:clamp(.875rem,2.8vw,3rem);height:calc(var(--pl-header-h) - 1px);max-width:106rem;padding-inline:var(--pl-shell-gutter);margin-inline:auto}
 .pl-site-header a,.pl-site-footer a{text-decoration:none;color:inherit}
 .pl-home-link{display:inline-flex;align-items:center;align-self:center;justify-content:flex-start;min-height:44px;flex-shrink:0}
-.pl-home-link img{display:block;width:min(12.5rem,53vw);height:auto;max-height:49px;object-fit:contain;object-position:left}
+.pl-home-link img{display:block;width:var(--pl-wordmark-w);height:auto;max-width:100%}
 .pl-desktop-nav{margin-inline-start:auto;display:flex;align-items:center;gap:clamp(1.15rem,2.25vw,2.6rem)}
 .pl-desktop-nav a{display:flex;align-items:center;min-height:44px;font-size:.95rem;font-weight:400;white-space:nowrap}
 .pl-desktop-nav a:is(:hover,[aria-current="page"]){text-decoration:underline;text-underline-offset:.38em;text-decoration-thickness:1px}
@@ -42,8 +57,8 @@ html{scroll-padding-block-start:calc(var(--pl-header-h) + 16px)}
 .pl-site-footer{--pl-fg:#fffaf2;color:var(--pl-fg);background:var(--pl-shell-ink);padding:0;margin:0}
 .pl-footer-inner{width:100%;max-width:106rem;margin:0 auto;padding:clamp(3.5rem,6.5vw,7rem) var(--pl-shell-gutter) 1.3rem}
 .pl-footer-body{display:grid;grid-template-columns:minmax(13rem,1.02fr) minmax(0,2fr);gap:clamp(2rem,5vw,6rem);align-items:start}
-.pl-footer-logo{display:inline-flex;max-width:100%;align-items:center}
-.pl-footer-logo img{height:auto;display:block;width:clamp(9rem,11vw,12.5rem);max-width:100%}
+.pl-footer-logo{display:inline-flex;min-width:44px;min-height:44px;max-width:100%;align-items:center;vertical-align:top}
+.pl-footer-logo img{display:block;width:var(--pl-footer-mark-w);height:auto;max-width:100%}
 .pl-footer-intro p{max-width:24ch;margin:1.3rem 0 1rem;color:var(--pl-fg);font-size:1rem;line-height:1.5}
 .pl-footer-intro a:is(.pl-footer-email,.pl-footer-whatsapp){display:table;padding:.19rem 0;font-size:.94rem;text-decoration:underline;text-underline-offset:.22em;text-decoration-color:rgba(255,250,242,.56)}
 .pl-footer-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.5vw,3rem);padding-top:.25rem}
@@ -63,7 +78,7 @@ html{scroll-padding-block-start:calc(var(--pl-header-h) + 16px)}
   .pl-footer-nav{gap:1rem}
 }
 @media(max-width:45rem){
-  :root{--pl-header-h:68px;--pl-shell-gutter:clamp(1.2rem,5.1vw,2rem)}
+  :root{--pl-header-h:64px;--pl-shell-gutter:clamp(1.2rem,5.1vw,2rem)}
   .pl-footer-body,.pl-footer-nav{display:block}
   .pl-footer-nav{margin-top:2rem}
   .pl-footer-group{border-bottom:1px solid #ffffff4d}

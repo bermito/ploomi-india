@@ -1,5 +1,15 @@
 <!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  try {
+    const motion = localStorage.getItem('ploomi:background-motion');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData &&
+        motion !== 'off' && (motion !== null || sessionStorage.getItem('ploomi.roast.paused') !== 'true')) {
+      document.documentElement.classList.add('pl-arriving');
+    }
+  } catch {}
+</script>
+
 <title>Café Wholesale Guide: Samples, Ordering &amp; Training | Ploomi Coffee</title><meta name="description" content="Plan your café’s coffee supply, from choosing whole beans or ground coffee and tasting samples to requesting a quote, arranging training and getting brewing support."><link rel="canonical" href="https://www.ploomi.in/wholesale/">
 <meta name="theme-color" content="#703e86"><meta property="og:site_name" content="Ploomi Coffee by Bermito"><meta property="og:locale" content="en_IN"><meta property="og:type" content="website"><meta property="og:title" content="Café Wholesale Guide: Samples, Ordering &amp; Training | Ploomi Coffee"><meta property="og:description" content="Plan your café’s coffee supply, from choosing whole beans or ground coffee and tasting samples to requesting a quote, arranging training and getting brewing support."><meta property="og:url" content="https://www.ploomi.in/wholesale/"><meta property="og:image" content="https://www.ploomi.in/assets/counter/hero-wide.webp"><meta property="og:image:alt" content="Espresso pouring into a ceramic cup"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/counter/site.css">
@@ -22,7 +32,7 @@
 <header class="pl-site-header" data-site-header>
   <div class="pl-header-row">
     <a class="pl-home-link" href="/" aria-label="Ploomi Coffee by Bermito home">
-      <img src="/assets/identity/logo-horizontal-ink.svg" alt="Ploomi Coffee by Bermito" width="182" height="40" decoding="sync">
+      <img src="/assets/identity/logo-horizontal-ink.svg" alt="Ploomi Coffee by Bermito" width="176" height="38" decoding="sync">
     </a>
     <nav class="pl-desktop-nav" aria-label="Main navigation">
       <a href="/coffees/">Our coffees</a>
@@ -117,7 +127,7 @@
   <div class="pl-footer-inner">
     <div class="pl-footer-body">
       <div class="pl-footer-intro">
-        <a href="/" aria-label="Ploomi Coffee by Bermito home" class="pl-footer-logo"><img src="/assets/identity/logo-stacked-white.svg" alt="Ploomi Coffee by Bermito" width="230" height="136" loading="lazy" decoding="async"></a>
+        <a href="/" aria-label="Ploomi Coffee by Bermito home" class="pl-footer-logo"><img src="/assets/identity/bloom-dark.svg" alt="" width="76" height="55" loading="lazy" decoding="async"></a>
         <p>Specialty coffee and hands-on support for cafés across India.</p>
         <a class="pl-footer-email" href="mailto:hello@bermito.com">hello@bermito.com</a>
         <a class="pl-footer-whatsapp" href="https://wa.me/919847599828">Chat on WhatsApp</a>

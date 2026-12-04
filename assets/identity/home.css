@@ -85,7 +85,6 @@
 .ph-root .ph-sample-copy>p:not(.ph-eyebrow){max-width:30ch;margin:1.35rem 0 1.65rem}
 .ph-root .ph-sample-art{padding-inline:2%}
 .ph-root .ph-orders{background:var(--ph-ink);color:var(--ph-paper)}
-.ph-root .ph-signoff-bloom{display:block;width:clamp(4.3rem,6.4vw,7rem);height:auto;margin-top:1.5rem}
 .ph-root .ph-orders .ph-eyebrow{color:#f5e3ff}
 .ph-root .ph-orders-grid{align-items:flex-start}
 .ph-root .ph-order-copy>p+p{margin:1rem 0 1.6rem}
