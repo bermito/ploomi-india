@@ -18,3 +18,7 @@ Retrieved 14 November 2026 from the user-authorized Bermito website.
 - `dist/assets/bermito-video-thumbnail.jpg`: a shelf of Bermito coffee packaging, from the homepage's story video poster. This is not a photograph of roasting equipment. Source: https://bermito.com/cdn/shop/files/preview_images/6486845ae54c4ceb953f9dd00aae289a.thumbnail.0000000000.jpg?v=1775905749&width=1600
 
 All three files are JPEGs, downloaded without image modifications. They were viewed to verify subjects.
+
+## Ploomi Journal, 4 December 2026
+
+The three pictures in `assets/journal-guides/` are original AI-generated editorial illustrations in photographic style. The espresso machine is generic. The pouch and café scenes do not depict a named product or client. Each picture has 600 px and 1500 px WebP variants.
