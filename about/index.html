@@ -2,17 +2,6 @@
 <html lang="en-IN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>
-  try {
-    const motion = localStorage.getItem('ploomi:background-motion');
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData &&
-        motion !== 'off' && (motion !== null || sessionStorage.getItem('ploomi.roast.paused') !== 'true')) {
-      document.documentElement.classList.add('pl-arriving');
-    }
-  } catch {}
-</script>
-
-
 <title>About Ploomi Coffee by Bermito</title>
 <meta name="description" content="Meet Ploomi Coffee by Bermito, supplying whole beans, ground coffee and brewing support to cafés, bakeries and hospitality teams across India.">
 <link rel="canonical" href="https://www.ploomi.in/about/">
@@ -27,8 +16,6 @@
 <link rel="stylesheet" href="../assets/counter/site.css"><link rel="stylesheet" href="../assets/counter/inside.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"AboutPage","@id":"https://www.ploomi.in/about/#page","url":"https://www.ploomi.in/about/","name":"About Ploomi Coffee by Bermito","description":"Meet Ploomi Coffee by Bermito, supplying whole beans, ground coffee and brewing support to cafés, bakeries and hospitality teams across India.","inLanguage":"en-IN","publisher":{"@id":"https://www.ploomi.in/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ploomi Coffee","item":"https://www.ploomi.in/"},{"@type":"ListItem","position":2,"name":"About","item":"https://www.ploomi.in/about/"}]}]}</script>
 <link rel="stylesheet" href="/assets/ploomi-theme.css">
-<link rel="stylesheet" href="/assets/ploomi-motion/motion.css">
-<script defer src="/assets/ploomi-motion/motion.js"></script>
 
 
 <link rel="icon" href="/assets/identity/favicon.svg" type="image/svg+xml">
@@ -49,27 +36,24 @@
     <nav class="pl-desktop-nav" aria-label="Main navigation">
       <a href="/coffees/">Our coffees</a>
       <a href="/wholesale/">For cafés</a>
-      <a href="/#weekly-order">Coffee calculator</a>
-      <a href="/samples/">Samples</a>
-      <a href="/about/">Our story</a>
     </nav>
-    <a class="pl-header-enquiry" href="/contact/">Let’s talk coffee</a>
+    <a class="pl-header-enquiry" href="/contact/?interest=Wholesale+coffee">Get wholesale pricing</a>
     <details class="pl-menu" data-site-menu>
       <summary><span class="pl-menu-word">Menu</span><span class="pl-menu-close-word">Close</span><span class="pl-menu-lines" aria-hidden="true"></span></summary>
-      <nav class="pl-menu-panel" aria-label="Mobile navigation">
-        <a href="/coffees/">Our coffees</a>
-        <a href="/wholesale/">For cafés</a>
-      <a href="/#weekly-order">Coffee calculator</a>
-        <a href="/samples/">Paid samples</a>
-        <a href="/about/">Our story</a>
+      <nav class="pl-menu-panel" aria-label="Site menu">
+        <a class="pl-menu-primary" href="/coffees/">Our coffees</a>
+        <a class="pl-menu-primary" href="/wholesale/">For cafés</a>
+        <a href="/samples/">Paid coffee samples</a>
+        <a href="/#weekly-order">Coffee calculator</a>
         <a href="/journal/">Café buying guides</a>
-        <a class="pl-menu-cta" href="/contact/">Let’s talk coffee</a>
+        <a href="/about/">Our story</a>
+        <a class="pl-menu-cta" href="/contact/?interest=Wholesale+coffee">Get wholesale pricing</a>
       </nav>
     </details>
   </div>
 </header>
 <main id="main"><div class="ip-shell">
-<nav class="ip-crumb" aria-label="Breadcrumb"><a class="ip-crumb-link" href="../">Ploomi</a><span aria-hidden="true">/</span><span aria-current="page">About</span></nav><div class="ip-split"><div><header class="ip-intro"><h1>Ploomi Coffee by Bermito</h1><p>Ploomi is Bermito’s wholesale-only coffee brand. We supply whole beans and ground coffee to cafés and businesses across India.</p></header><a class="ip-link" href="https://bermito.com/pages/roastery">Visit Bermito’s roastery story</a></div><figure class="ip-art ploomi-motion" data-clip="/assets/ploomi-motion/orders.mp4" data-clip-small="/assets/ploomi-motion/orders-480.mp4"><img src="/assets/ploomi-motion/orders.webp" srcset="/assets/ploomi-motion/orders-480.webp 480w, /assets/ploomi-motion/orders.webp 720w" sizes="(max-width: 720px) 250px, 460px" width="720" height="540" alt="Café order slips hang above an espresso machine during service." decoding="async" loading="eager"></figure></div><section class="ip-lined"><h2>At the roastery</h2><div><p>Bermito explores coffees from India and selected origins around the world. The team adjusts heat, airflow and time in small batches to develop sweetness while preserving the character of each coffee.</p></div></section><section class="ip-lined"><h2>At your counter</h2><div><p>Tell us what sells on your menu, the machine you use and the cup you want to serve. We discuss a suitable coffee, help your team with brewing, and offer barista training and equipment advice around those needs.</p><div class="ip-acts"><a class="ip-button" href="../contact/">Talk to the team</a><a class="ip-link" href="../coffees/">Explore our coffees</a></div></div></section>
+<nav class="ip-crumb" aria-label="Breadcrumb"><a class="ip-crumb-link" href="../">Ploomi</a><span aria-hidden="true">/</span><span aria-current="page">About</span></nav><div class="ip-split"><div><header class="ip-intro"><h1>Ploomi Coffee by Bermito</h1><p>Ploomi is Bermito’s wholesale-only coffee brand. We supply whole beans and ground coffee to cafés and businesses across India.</p></header><a class="ip-link" href="https://bermito.com/pages/roastery">Visit Bermito’s roastery story</a></div><figure class="ip-art ploomi-motion"><img src="/assets/ploomi-motion/orders.webp" srcset="/assets/ploomi-motion/orders-480.webp 480w, /assets/ploomi-motion/orders.webp 720w" sizes="(max-width: 720px) 250px, 460px" width="720" height="540" alt="Café order slips hang above an espresso machine during service." decoding="async" loading="eager"></figure></div><section class="ip-lined"><h2>At the roastery</h2><div><p>Bermito explores coffees from India and selected origins around the world. The team adjusts heat, airflow and time in small batches to develop sweetness while preserving the character of each coffee.</p></div></section><section class="ip-lined"><h2>At your counter</h2><div><p>Tell us what sells on your menu, the machine you use and the cup you want to serve. We discuss a suitable coffee, help your team with brewing, and offer barista training and equipment advice around those needs.</p><div class="ip-acts"><a class="ip-button" href="../contact/">Talk to the team</a><a class="ip-link" href="../coffees/">Explore our coffees</a></div></div></section>
 </div></main>
 <footer class="pl-site-footer" aria-label="Ploomi Coffee">
   <div class="pl-footer-inner">
@@ -82,7 +66,7 @@
       </div>
       <nav class="pl-footer-nav" aria-label="Footer navigation">
         <details class="pl-footer-group" open><summary>For cafés</summary>
-          <ul><li><a href="/wholesale/">Wholesale coffee</a></li><li><a href="/coffees/">Coffee and blends</a></li><li><a href="/samples/">Paid samples</a></li><li><a href="/#training">Barista training</a></li><li><a href="/#support">Brewing support</a></li><li><a href="/#equipment">Equipment advice</a></li><li><a href="/contact/">Wholesale enquiries</a></li></ul>
+          <ul><li><a href="/wholesale/">Wholesale coffee</a></li><li><a href="/coffees/">Coffee and blends</a></li><li><a href="/samples/">Paid samples</a></li><li><a href="/wholesale/#training">Barista training</a></li><li><a href="/wholesale/#support">Brewing support</a></li><li><a href="/wholesale/#equipment">Equipment advice</a></li><li><a href="/contact/">Wholesale enquiries</a></li></ul>
         </details>
         <details class="pl-footer-group" open><summary>Explore</summary>
           <ul><li><a href="/about/">Our story</a></li><li><a href="/journal/">Café buying guides</a></li><li><a href="/cafes/">Café guide</a></li><li><a href="/faq/">Wholesale FAQs</a></li></ul>

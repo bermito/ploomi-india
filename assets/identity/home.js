@@ -5,7 +5,6 @@
   const base = '/assets/identity/';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const portrait = window.matchMedia('(max-aspect-ratio: 4/5)');
-  const narrow = window.matchMedia('(max-width: 650px)');
   const connection = navigator.connection;
   const motionKey = 'ploomi:background-motion';
   const hero = page.querySelector('[data-ploomi-hero]');
@@ -63,7 +62,13 @@
       tab.setAttribute('aria-selected', String(active));
       tab.tabIndex = active ? 0 : -1;
     });
-    panels.forEach(panel => panel.hidden = panel.dataset.blend !== name);
+    panels.forEach(panel => {
+      panel.hidden = panel.dataset.blend !== name;
+      if (!panel.hidden) {
+        const art = panel.querySelector('template');
+        if (art) art.replaceWith(art.content);
+      }
+    });
   }
   tabs.forEach((tab,i) => {
     const id = tab.dataset.blendTab;
@@ -87,78 +92,14 @@
   const wantedBlend = new URLSearchParams(location.search).get('blend');
   showBlend(tabs.some(t => t.dataset.blendTab === wantedBlend) ? wantedBlend : 'house');
 
-  const scenes = [...page.querySelectorAll('[data-scene]')];
-  const sceneState = new Map(scenes.map(scene => [scene, {visible:false, finished:new Set(), movie:null}]));
-  function advanceScene(scene) {
-    const state = sceneState.get(scene);
-    const name = scene.dataset.scene;
-    if (lowMotion() || !state.visible || document.hidden) {
-      state.movie?.pause();
-      if (lowMotion() && state.movie) {
-        state.movie.remove();state.movie=null;
-      }
-      return;
-    }
-    if (state.finished.has(name)) return;
-    if (!state.movie) {
-      const movie=document.createElement('video');
-      movie.muted=true; movie.defaultMuted=true; movie.playsInline=true; movie.preload='none';
-      movie.hidden=true; movie.setAttribute('aria-hidden','true'); movie.tabIndex=-1;
-      movie.src=base+'motion/'+name+(narrow.matches?'-480':'')+'.mp4';
-      const removeMovie = () => {
-        if (state.movie !== movie) return;
-        state.finished.add(name); movie.remove(); state.movie=null;
-      };
-      movie.addEventListener('playing', () => { movie.hidden=false; });
-      movie.addEventListener('ended', removeMovie, {once:true});
-      movie.addEventListener('error', removeMovie, {once:true});
-      state.movie=movie; scene.append(movie);
-    }
-    const activeMovie=state.movie;
-    activeMovie.play().catch(error => {
-      if (error.name==='AbortError' || activeMovie !== state.movie) return;
-      state.finished.add(name);activeMovie.remove();state.movie=null;
-    });
-  }
-  if ('IntersectionObserver' in window) {
-    const sceneObserver = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        sceneState.get(entry.target).visible=entry.isIntersecting;
-        advanceScene(entry.target);
-      }
-    },{threshold:.18});
-    scenes.forEach(scene => sceneObserver.observe(scene));
-  }
-  const servicePicture=page.querySelector('[data-service-picture]');
-  const services=[...page.querySelectorAll('[data-service-art]')];
-  const altByService={
-    pour:'A milk pitcher finishing a heart in a line of espresso cups.',
-    shot:'A shot of espresso on a scale next to a timer and recipe sheet.',
-    equipment:'A filter brewer and an espresso setup side by side.',
-    cupping:'A kettle pouring water over ground coffee in tasting bowls.'
-  };
-  function focusService(selected) {
-    const name=selected.dataset.serviceArt;
-    services.forEach(other => { if(other!==selected) other.open=false; });
-    if (servicePicture.dataset.scene === name) return;
-    const state=sceneState.get(servicePicture);
-    if(state.movie) {state.movie.pause();state.movie.remove();state.movie=null;}
-    servicePicture.dataset.scene=name;
-    const image=servicePicture.querySelector('img');
-    image.alt=altByService[name];image.src=base+'motion/'+name+'.webp';
-    advanceScene(servicePicture);
-  }
-  services.forEach(detail => detail.addEventListener('toggle',() => {if(detail.open)focusService(detail);}));
   function followHash() {
-    const id=location.hash.slice(1);
-    const detail=services.find(item=>item.id===id);
-    if(detail) {detail.open=true;focusService(detail);}
+    const id = location.hash.slice(1);
     const selected=panels.find(item=>item.id===id);
     if(selected) showBlend(selected.dataset.blend);
   }
   followHash();
   window.addEventListener('hashchange',followHash);
-  function refreshMotion() { renderToggle(); updateHero(); scenes.forEach(advanceScene); }
+  function refreshMotion() { renderToggle(); updateHero(); }
   toggle.addEventListener('click', () => {
     if (deviceMotionOff()) return;
     visitorMotionOff = !visitorMotionOff;

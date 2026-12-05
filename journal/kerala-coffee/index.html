@@ -2,17 +2,6 @@
 <html lang="en-IN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script>
-  try {
-    const motion = localStorage.getItem('ploomi:background-motion');
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData &&
-        motion !== 'off' && (motion !== null || sessionStorage.getItem('ploomi.roast.paused') !== 'true')) {
-      document.documentElement.classList.add('pl-arriving');
-    }
-  } catch {}
-</script>
-
-
 <title>Kerala Robusta: what the production numbers mean for your café menu | Ploomi Journal</title>
 <meta name="description" content="Explore Coffee Board estimates for Kerala and Wayanad, and a practical way to evaluate Robusta on a café menu.">
 <link rel="canonical" href="https://www.ploomi.in/journal/kerala-coffee/">
@@ -52,21 +41,18 @@
     <nav class="pl-desktop-nav" aria-label="Main navigation">
       <a href="/coffees/">Our coffees</a>
       <a href="/wholesale/">For cafés</a>
-      <a href="/#weekly-order">Coffee calculator</a>
-      <a href="/samples/">Samples</a>
-      <a href="/about/">Our story</a>
     </nav>
-    <a class="pl-header-enquiry" href="/contact/">Let’s talk coffee</a>
+    <a class="pl-header-enquiry" href="/contact/?interest=Wholesale+coffee">Get wholesale pricing</a>
     <details class="pl-menu" data-site-menu>
       <summary><span class="pl-menu-word">Menu</span><span class="pl-menu-close-word">Close</span><span class="pl-menu-lines" aria-hidden="true"></span></summary>
-      <nav class="pl-menu-panel" aria-label="Mobile navigation">
-        <a href="/coffees/">Our coffees</a>
-        <a href="/wholesale/">For cafés</a>
-      <a href="/#weekly-order">Coffee calculator</a>
-        <a href="/samples/">Paid samples</a>
-        <a href="/about/">Our story</a>
+      <nav class="pl-menu-panel" aria-label="Site menu">
+        <a class="pl-menu-primary" href="/coffees/">Our coffees</a>
+        <a class="pl-menu-primary" href="/wholesale/">For cafés</a>
+        <a href="/samples/">Paid coffee samples</a>
+        <a href="/#weekly-order">Coffee calculator</a>
         <a href="/journal/">Café buying guides</a>
-        <a class="pl-menu-cta" href="/contact/">Let’s talk coffee</a>
+        <a href="/about/">Our story</a>
+        <a class="pl-menu-cta" href="/contact/?interest=Wholesale+coffee">Get wholesale pricing</a>
       </nav>
     </details>
   </div>
@@ -112,7 +98,7 @@
 <h2 id="menu-origin">What should I ask before naming Wayanad Robusta on the menu?</h2>
 <p>Ask the supplier to confirm in writing the origin and species of the coffee in the bag you tasted. For a blend, ask which component comes from Wayanad and whether that changes between lots. If one component is confirmed, describe that component on the menu. Keep the supplier’s reply against the bag or batch details so you can check again when it changes.</p>
 <p>For a Ploomi blend, ask about the current coffee before printing an origin on the menu. If you are buying for a business in the district, see <a href="../../wholesale/kerala/wayanad/">wholesale coffee delivery in Wayanad</a> for order quantities and receiving details.</p>
-<h2>Sources and further reading</h2><ul><li><a href="https://coffeeboard.gov.in/coffee-statistics.html?page=CoffeeData">Coffee Board of India: production statistics</a> — final 2025–26 estimate and 2026–27 post-blossom estimate.</li><li><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2196210&amp;lang=1&amp;reg=1">Press Information Bureau: GI-recognised Indian coffees</a>.</li><li><a href="https://sca.coffee/value-assessment/">Specialty Coffee Association: Coffee Value Assessment</a>.</li></ul><p><a href="../../contact/">Talk to Ploomi about coffee for your business ↗</a></p></article><div class="ip-after-article"><a class="ip-link" href="../">All journal articles</a></div>
+<h2>Sources and further reading</h2><ul><li><a href="https://coffeeboard.gov.in/coffee-statistics.html?page=CoffeeData">Coffee Board of India: production statistics</a> — final 2025–26 estimate and 2026–27 post-blossom estimate.</li><li><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2196210&amp;lang=1&amp;reg=1">Press Information Bureau: GI-recognised Indian coffees</a>.</li><li><a href="https://sca.coffee/value-assessment/">Specialty Coffee Association: Coffee Value Assessment</a>.</li></ul><p><a class="ip-button" href="../../samples/">Request a coffee sample</a></p></article><div class="ip-after-article"><a class="ip-link" href="../">All journal articles</a></div>
 </div></main>
 <footer class="pl-site-footer" aria-label="Ploomi Coffee">
   <div class="pl-footer-inner">
@@ -125,7 +111,7 @@
       </div>
       <nav class="pl-footer-nav" aria-label="Footer navigation">
         <details class="pl-footer-group" open><summary>For cafés</summary>
-          <ul><li><a href="/wholesale/">Wholesale coffee</a></li><li><a href="/coffees/">Coffee and blends</a></li><li><a href="/samples/">Paid samples</a></li><li><a href="/#training">Barista training</a></li><li><a href="/#support">Brewing support</a></li><li><a href="/#equipment">Equipment advice</a></li><li><a href="/contact/">Wholesale enquiries</a></li></ul>
+          <ul><li><a href="/wholesale/">Wholesale coffee</a></li><li><a href="/coffees/">Coffee and blends</a></li><li><a href="/samples/">Paid samples</a></li><li><a href="/wholesale/#training">Barista training</a></li><li><a href="/wholesale/#support">Brewing support</a></li><li><a href="/wholesale/#equipment">Equipment advice</a></li><li><a href="/contact/">Wholesale enquiries</a></li></ul>
         </details>
         <details class="pl-footer-group" open><summary>Explore</summary>
           <ul><li><a href="/about/">Our story</a></li><li><a href="/journal/">Café buying guides</a></li><li><a href="/cafes/">Café guide</a></li><li><a href="/faq/">Wholesale FAQs</a></li></ul>

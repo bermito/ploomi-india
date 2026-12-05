@@ -1,15 +1,5 @@
 <!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-  try {
-    const motion = localStorage.getItem('ploomi:background-motion');
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData &&
-        motion !== 'off' && (motion !== null || sessionStorage.getItem('ploomi.roast.paused') !== 'true')) {
-      document.documentElement.classList.add('pl-arriving');
-    }
-  } catch {}
-</script>
-
 <title>Wholesale Specialty Coffee for Cafés in India | Ploomi Coffee</title>
 <meta name="description" content="Wholesale whole beans and ground specialty coffee for cafés, bakeries and hotels across India. Explore our blends, request a paid sample or get a wholesale quote."><link rel="canonical" href="https://www.ploomi.in/">
 <meta name="theme-color" content="#703e86"><meta property="og:site_name" content="Ploomi Coffee by Bermito"><meta property="og:locale" content="en_IN"><meta property="og:type" content="website"><meta property="og:title" content="Wholesale Specialty Coffee for Cafés in India | Ploomi Coffee"><meta property="og:description" content="Wholesale whole beans and ground specialty coffee for cafés, bakeries and hotels across India. Explore our blends, request a paid sample or get a wholesale quote."><meta property="og:url" content="https://www.ploomi.in/"><meta property="og:image" content="https://www.ploomi.in/assets/counter/roast-desktop.webp"><meta property="og:image:alt" content="A close-up of roasted coffee beans"><meta name="twitter:card" content="summary_large_image">
@@ -41,21 +31,18 @@
     <nav class="pl-desktop-nav" aria-label="Main navigation">
       <a href="/coffees/">Our coffees</a>
       <a href="/wholesale/">For cafés</a>
-      <a href="#weekly-order">Coffee calculator</a>
-      <a href="/samples/">Samples</a>
-      <a href="/about/">Our story</a>
     </nav>
-    <a class="pl-header-enquiry" href="/contact/">Let’s talk coffee</a>
+    <a class="pl-header-enquiry" href="/contact/?interest=Wholesale+coffee">Get wholesale pricing</a>
     <details class="pl-menu" data-site-menu>
       <summary><span class="pl-menu-word">Menu</span><span class="pl-menu-close-word">Close</span><span class="pl-menu-lines" aria-hidden="true"></span></summary>
-      <nav class="pl-menu-panel" aria-label="Mobile navigation">
-        <a href="/coffees/">Our coffees</a>
-        <a href="/wholesale/">For cafés</a>
-      <a href="#weekly-order">Coffee calculator</a>
-        <a href="/samples/">Paid samples</a>
-        <a href="/about/">Our story</a>
+      <nav class="pl-menu-panel" aria-label="Site menu">
+        <a class="pl-menu-primary" href="/coffees/">Our coffees</a>
+        <a class="pl-menu-primary" href="/wholesale/">For cafés</a>
+        <a href="/samples/">Paid coffee samples</a>
+        <a href="/#weekly-order">Coffee calculator</a>
         <a href="/journal/">Café buying guides</a>
-        <a class="pl-menu-cta" href="/contact/">Let’s talk coffee</a>
+        <a href="/about/">Our story</a>
+        <a class="pl-menu-cta" href="/contact/?interest=Wholesale+coffee">Get wholesale pricing</a>
       </nav>
     </details>
   </div>
@@ -69,19 +56,47 @@
     <video class="ph-hero-film" loop muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <div class="ph-hero-shade"></div>
     <div class="ph-wrap ph-hero-inner">
-      <p class="ph-hero-kicker">Wholesale specialty coffee <span aria-hidden="true">/</span> India</p>
-      <h1 id="hero-title">Your café’s next <br>house coffee<span>.</span></h1>
-      <p class="ph-hero-copy">Coffee for your menu, training for your team and someone to call when the espresso needs a little work.</p>
-      <div class="ph-actions">
-        <a class="ph-button ph-button-paper" href="#coffee">Find your coffee</a>
-        <a class="ph-link ph-link-white ph-hero-enquiry" href="/contact/">Let’s talk coffee</a>
+      <h1 id="hero-title">Wholesale coffee for <br>cafés and restaurants<span>.</span></h1>
+      <p class="ph-hero-copy">Taste our blends before you choose the coffee you’ll serve.</p>
+      <a class="ph-button ph-button-paper" href="/samples/">Request a coffee sample</a>
+    </div>
+  </section>
+
+  <section class="ph-coffees" id="coffee" aria-labelledby="coffee-title">
+    <div class="ph-wrap">
+      <h2 class="ph-coffee-heading" id="coffee-title">Meet the blends.</h2>
+      <div class="ph-coffee-board" id="counter">
+        <div class="ph-coffee-tabs" aria-label="Choose a coffee">
+          <a id="ph-tab-house" href="#blend-house" data-blend-tab="house">House Blend</a>
+          <a id="ph-tab-tiramisu" href="#blend-tiramisu" data-blend-tab="tiramisu">Tiramisu Blend</a>
+          <a id="ph-tab-christmas" href="#blend-christmas" data-blend-tab="christmas">Christmas Blend</a>
+        </div>
+        <article class="ph-blend-pane" id="blend-house" data-blend="house">
+          <div class="ph-blend-art"><div class="ph-scene"><img src="/assets/identity/motion/tasting.webp" width="720" height="540" loading="lazy" decoding="async" alt="Two cups and a tasting sheet, ready for a side-by-side comparison."></div></div>
+          <div class="ph-blend-text"><p class="ph-eyebrow">Everyday espresso</p><h3>House Blend</h3><p>For everyday espresso, from a straight shot to a flat white.</p><div class="ph-profile"><span>Reference tasting notes</span><strong>Jaggery · Toasted almond · Sweet orange</strong></div><div class="ph-actions"><a class="ph-button" href="/samples/?blend=house">Request a paid sample</a><a class="ph-link" href="/coffees/house/">Blend details</a></div></div>
+        </article>
+        <article class="ph-blend-pane" id="blend-tiramisu" data-blend="tiramisu">
+          <div class="ph-blend-art"><div class="ph-scene">
+            <template><img src="/assets/identity/motion/bakery.webp" width="720" height="540" loading="lazy" decoding="async" alt="A batch brewer next to fresh pastries on a bakery counter."></template>
+            <noscript><img src="/assets/identity/motion/bakery.webp" width="720" height="540" loading="lazy" decoding="async" alt="A batch brewer next to fresh pastries on a bakery counter."></noscript>
+          </div></div>
+          <div class="ph-blend-text"><p class="ph-eyebrow">Dessert-inspired espresso</p><h3>Tiramisu Blend</h3><p>Try this cocoa-led profile in a cappuccino or alongside a slice of cake.</p><div class="ph-profile"><span>Reference tasting notes</span><strong>Cocoa · Espresso · Biscuit</strong></div><div class="ph-actions"><a class="ph-button" href="/samples/?blend=tiramisu">Request a paid sample</a><a class="ph-link" href="/coffees/tiramisu/">Blend details</a></div></div>
+        </article>
+        <article class="ph-blend-pane" id="blend-christmas" data-blend="christmas">
+          <div class="ph-blend-art"><div class="ph-scene">
+            <template><img src="/assets/identity/motion/carton.webp" width="720" height="540" loading="lazy" decoding="async" alt="Illustrated coffee bags packed into a wholesale carton."></template>
+            <noscript><img src="/assets/identity/motion/carton.webp" width="720" height="540" loading="lazy" decoding="async" alt="Illustrated coffee bags packed into a wholesale carton."></noscript>
+          </div></div>
+          <div class="ph-blend-text"><p class="ph-eyebrow">Seasonal blend</p><h3>Christmas Blend</h3><p>For a festive coffee special or a pairing with Christmas bakes.</p><div class="ph-profile"><span>Seasonal availability</span><strong>Ask about the coffee available for your dates.</strong></div><div class="ph-actions"><a class="ph-button" href="/samples/?blend=christmas">Ask for a seasonal sample</a><a class="ph-link" href="/coffees/christmas/">Blend details</a></div></div>
+        </article>
       </div>
+      <p class="ph-coffee-note">We’ll confirm the current coffee, sample fee and delivery to your PIN before you pay.</p>
     </div>
   </section>
 
   <section id="weekly-order" class="po-calculator" aria-labelledby="po-title">
   <div class="ph-wrap">
-    <div class="po-layout">
+    <div class="po-layout" id="supply-calculator">
       <div class="po-intro">
         <p class="ph-eyebrow">Café coffee calculator</p>
         <h2 id="po-title">How much coffee does your café need?</h2>
@@ -129,84 +144,24 @@
   </div>
 </section>
 
-  <section class="ph-entry" id="start" aria-labelledby="start-title">
-    <div class="ph-wrap ph-entry-grid">
-      <div class="ph-entry-art">
-        <div class="ph-scene" data-scene="machine"><img src="/assets/identity/motion/machine.webp" width="720" height="540" alt="An espresso machine, still in its wooden crate, with a new set of café keys." loading="lazy" decoding="async"></div>
-      </div>
-      <div class="ph-entry-content">
-        <p class="ph-eyebrow">For your café</p>
-        <h2 id="start-title">Where are you<br>starting from?</h2>
-        <div class="ph-start-routes">
-          <div class="ph-opening-route"><strong>I’m opening a café.</strong><div class="ph-route-links"><a href="#weekly-order">Estimate my first order</a><a href="#equipment">Get equipment advice</a></div></div>
-          <a href="#coffee"><strong>I’m changing my house coffee.</strong><span>Compare the blends, then taste them on my bar.</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="ph-coffees" id="coffee" aria-labelledby="coffee-title">
-    <div class="ph-wrap">
-      <div class="ph-section-head"><div><p class="ph-eyebrow">Our coffees</p><h2 id="coffee-title">Meet the blends.</h2></div><a class="ph-link" href="/coffees/">All coffee details</a></div>
-      <div class="ph-coffee-board" id="counter">
-        <div class="ph-coffee-tabs" aria-label="Choose a coffee">
-          <a id="ph-tab-house" href="#blend-house" data-blend-tab="house">House Blend</a>
-          <a id="ph-tab-tiramisu" href="#blend-tiramisu" data-blend-tab="tiramisu">Tiramisu Blend</a>
-          <a id="ph-tab-christmas" href="#blend-christmas" data-blend-tab="christmas">Christmas Blend</a>
-        </div>
-        <article class="ph-blend-pane" id="blend-house" data-blend="house">
-          <div class="ph-blend-art"><div class="ph-scene" data-scene="tasting"><img src="/assets/identity/motion/tasting.webp" width="720" height="540" loading="lazy" decoding="async" alt="Two cups and a tasting sheet, ready for a side-by-side comparison."></div></div>
-          <div class="ph-blend-text"><p class="ph-eyebrow">Everyday espresso</p><h3>House Blend</h3><p>A house espresso concept for straight shots and flat whites. Start with your usual recipe and taste the finish as the cup cools.</p><div class="ph-profile"><span>Reference tasting notes</span><strong>Jaggery · Toasted almond · Sweet orange</strong></div><div class="ph-actions"><a class="ph-button" href="/samples/?blend=house">Request a paid sample</a><a class="ph-link" href="/coffees/house/">Blend details</a></div></div>
-        </article>
-        <article class="ph-blend-pane" id="blend-tiramisu" data-blend="tiramisu">
-          <div class="ph-blend-art"><div class="ph-scene" data-scene="bakery"><img src="/assets/identity/motion/bakery.webp" width="720" height="540" loading="lazy" decoding="async" alt="A batch brewer next to fresh pastries on a bakery counter."></div></div>
-          <div class="ph-blend-text"><p class="ph-eyebrow">Dessert-inspired espresso</p><h3>Tiramisu Blend</h3><p>A dessert-inspired blend concept for the coffee that comes with a slice of cake. Taste a short milk drink, then try the espresso with a bake from your counter.</p><div class="ph-profile"><span>Reference tasting notes</span><strong>Cocoa · Espresso · Biscuit</strong></div><div class="ph-actions"><a class="ph-button" href="/samples/?blend=tiramisu">Request a paid sample</a><a class="ph-link" href="/coffees/tiramisu/">Blend details</a></div></div>
-        </article>
-        <article class="ph-blend-pane" id="blend-christmas" data-blend="christmas">
-          <div class="ph-blend-art"><div class="ph-scene" data-scene="carton"><img src="/assets/identity/motion/carton.webp" width="720" height="540" loading="lazy" decoding="async" alt="Illustrated coffee bags packed into a wholesale carton."></div></div>
-          <div class="ph-blend-text"><p class="ph-eyebrow">Seasonal menu</p><h3>Christmas Blend</h3><p>Planning a festive special? Tell us your dates and the drink or pairing you have in mind.</p><div class="ph-profile"><span>Seasonal availability</span><strong>Ask about the coffee available for your dates.</strong></div><div class="ph-actions"><a class="ph-button" href="/samples/?blend=christmas">Ask for a seasonal sample</a><a class="ph-link" href="/coffees/christmas/">Blend details</a></div></div>
-        </article>
-      </div>
-      <p class="ph-coffee-note">We confirm the available coffee, its current tasting notes, sample price and delivery before you pay.</p>
-    </div>
-  </section>
-
-  <section class="ph-services" aria-labelledby="service-title">
-    <div class="ph-wrap">
-      <div class="ph-section-head"><div><p class="ph-eyebrow">Training &amp; support</p><h2 id="service-title">At your bar.</h2></div></div>
-      <div class="ph-service-grid">
-        <div class="ph-service-list">
-          <details id="training" class="ph-service" data-service-art="pour" open>
-            <summary>Barista training<span aria-hidden="true"></span></summary>
-            <div><p>Build a session around the drinks you serve. Work on espresso dial-in, milk texture and a repeatable pour with your team.</p><a class="ph-link" href="/contact/?interest=Barista+training">Talk about training</a></div>
-          </details>
-          <details id="support" class="ph-service" data-service-art="shot">
-            <summary>Brewing support<span aria-hidden="true"></span></summary>
-            <div><p>Share your dose, espresso yield and shot time. Tell us what changed in the cup, and we’ll help you decide what to adjust next.</p><a class="ph-link" href="/contact/?interest=Ongoing+brewing+support">Ask a brewing question</a></div>
-          </details>
-          <details id="equipment" class="ph-service" data-service-art="equipment">
-            <summary>Equipment advice<span aria-hidden="true"></span></summary>
-            <div><p>Start with your busiest hour, the drinks on your menu and the space behind your counter. We’ll talk through a brewer, machine and grinder that fit.</p><a class="ph-link" href="/contact/?interest=Equipment+advice">Discuss my setup</a></div>
-          </details>
-          <details id="custom-blends" class="ph-service" data-service-art="cupping">
-            <summary>Custom blends &amp; private labels<span aria-hidden="true"></span></summary>
-            <div><p>Bring us a flavour direction and tell us how the coffee will be served. Discuss a custom blend or private labelling for your café.</p><a class="ph-link" href="/contact/?interest=Custom+blend">Discuss a custom blend</a></div>
-          </details>
-        </div>
-        <div class="ph-service-art"><div class="ph-scene" data-service-picture data-scene="pour"><img src="/assets/identity/motion/pour.webp" width="720" height="540" loading="lazy" decoding="async" alt="A milk pitcher finishing a heart in a line of espresso cups."></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="ph-samples" aria-labelledby="sample-title">
-    <div class="ph-wrap ph-sample-grid">
-      <div class="ph-sample-copy"><p class="ph-eyebrow">Paid coffee samples</p><h2 id="sample-title">Try it on <br>your own bar.</h2><p>Pull a shot. Add milk. Taste the coffee the way your customers will drink it.</p><a class="ph-button" href="/samples/">Choose my samples</a></div>
-      <div class="ph-sample-art"><div class="ph-scene" data-scene="drawer"><img src="/assets/identity/motion/drawer.webp" width="720" height="540" loading="lazy" decoding="async" alt="An orchid coffee packet lifting out of a green sample drawer." ></div></div>
-    </div>
-  </section>
-
   <section class="ph-orders" aria-labelledby="order-title">
-    <div class="ph-wrap ph-orders-grid"><div><p class="ph-eyebrow">Wholesale orders</p><h2 id="order-title">Plan your <br>first order.</h2></div><div class="ph-order-copy"><p>Order the amount you need, as whole beans or ground for your brewer. Wholesale orders include a GST invoice and ship within 48 hours of confirmation.</p><p>Delivery is free for wholesale orders in Kerala. We quote freight for other states and paid samples.</p><div class="ph-actions"><a class="ph-button ph-button-paper" href="#weekly-order" id="supply-calculator">Calculate my weekly order</a><a class="ph-link ph-link-white" href="/contact/">Get a quote</a></div></div></div>
+    <div class="ph-wrap">
+      <div class="ph-orders-grid">
+        <h2 id="order-title">Your first wholesale order.</h2>
+        <div class="ph-order-copy">
+          <ul class="ph-order-terms">
+            <li>No minimum wholesale order.</li>
+            <li>Dispatch within 48 hours of confirmation.</li>
+            <li>Free delivery on wholesale orders in Kerala. We quote delivery elsewhere and for paid samples.</li>
+          </ul>
+          <a class="ph-button ph-button-paper" href="/contact/?interest=Wholesale+coffee">Get wholesale pricing</a>
+        </div>
+      </div>
+      <div class="ph-cafe-support" id="start">
+        <p>We can help with <span id="training">barista training</span>, <span id="support">brewing</span>, <span id="equipment">equipment</span> and <span id="custom-blends">private labels</span>.</p>
+        <a class="ph-link ph-link-white" href="/wholesale/#guidance">See café services</a>
+      </div>
+    </div>
   </section>
 </main><footer class="pl-site-footer" aria-label="Ploomi Coffee">
   <div class="pl-footer-inner">
@@ -219,7 +174,7 @@
       </div>
       <nav class="pl-footer-nav" aria-label="Footer navigation">
         <details class="pl-footer-group" open><summary>For cafés</summary>
-          <ul><li><a href="/wholesale/">Wholesale coffee</a></li><li><a href="/coffees/">Coffee and blends</a></li><li><a href="/samples/">Paid samples</a></li><li><a href="/#training">Barista training</a></li><li><a href="/#support">Brewing support</a></li><li><a href="/#equipment">Equipment advice</a></li><li><a href="/contact/">Wholesale enquiries</a></li></ul>
+          <ul><li><a href="/wholesale/">Wholesale coffee</a></li><li><a href="/coffees/">Coffee and blends</a></li><li><a href="/samples/">Paid samples</a></li><li><a href="/wholesale/#training">Barista training</a></li><li><a href="/wholesale/#support">Brewing support</a></li><li><a href="/wholesale/#equipment">Equipment advice</a></li><li><a href="/contact/">Wholesale enquiries</a></li></ul>
         </details>
         <details class="pl-footer-group" open><summary>Explore</summary>
           <ul><li><a href="/about/">Our story</a></li><li><a href="/journal/">Café buying guides</a></li><li><a href="/cafes/">Café guide</a></li><li><a href="/faq/">Wholesale FAQs</a></li></ul>
@@ -232,7 +187,7 @@
     <div class="pl-footer-base">
       <span>© 2026 Bermito Coffee Labs LLP</span>
       <button class="ph-motion-switch" type="button" data-background-motion role="switch" aria-checked="false" hidden>
-        Background motion <span class="ph-motion-track" aria-hidden="true"></span><span data-motion-state aria-hidden="true">Off</span>
+        Homepage video <span class="ph-motion-track" aria-hidden="true"></span><span data-motion-state aria-hidden="true">Off</span>
       </button>
       <a href="/privacy/">Privacy &amp; enquiries</a>
     </div>

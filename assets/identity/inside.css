@@ -266,3 +266,33 @@ body.ploomi-inner {
   .ploomi-inner main select { appearance: auto; background-image: none; }
   .ploomi-inner main :is(.ip-button,.pc-btn,.bc-quote) { border: 1px solid ButtonText; }
 }
+
+
+.wholesale-guidance {
+  margin-block: clamp(2.75rem, 6vw, 5rem);
+}
+.wholesale-guidance h2 {
+  margin-bottom: 1.25rem;
+}
+.wholesale-service-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 6vw, 5rem);
+}
+.wholesale-service-list > div {
+  border-top: 1px solid var(--line);
+  padding-block: 1.2rem;
+}
+.wholesale-service-list h3 {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+}
+.wholesale-service-list p {
+  max-width: 47ch;
+  margin: .55rem 0 .85rem;
+}
+@media (max-width: 700px) {
+  .wholesale-service-list {
+    grid-template-columns: 1fr;
+  }
+}

@@ -22,6 +22,17 @@
   const review=document.getElementById('draft'), draft=document.getElementById('draft-text'), send=document.getElementById('send-draft'), status=document.getElementById('draft-status');
   const names={house:'House Blend',tiramisu:'Tiramisu Blend',christmas:'Christmas Blend',recommend:'Help me choose'};
   const normal=s=>String(s||'').trim().toLowerCase();
+  // Product, calculator and service links can carry a more specific enquiry.
+  const topicSelect = form.elements.namedItem('interest');
+  if (topicSelect && p.has('interest')) {
+    const specificTopics = [
+      'House Blend', 'Tiramisu Blend', 'Christmas Blend', 'House and Tiramisu Blends',
+      'Barista training', 'Ongoing brewing support', 'Equipment advice',
+      'Custom blend', 'Private labelling'
+    ];
+    const requestedTopic = specificTopics.find(topic => normal(topic) === normal(p.get('interest')));
+    if (requestedTopic) topicSelect.add(new Option(requestedTopic, requestedTopic), 0);
+  }
   const values=p.getAll('blend').map(normal);
   form.querySelectorAll('[name=sample]').forEach(c=>{c.checked=values.includes(c.value)||values.includes(normal(names[c.value]));});
   if (form.elements.pin && validPin(p.get('pin'))) form.elements.pin.value = p.get('pin');

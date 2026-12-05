@@ -1,21 +1,8 @@
 (() => {
-  const root = document.documentElement;
-  if (root.classList.contains('pl-arriving')) {
-    const events = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'focusin', 'pagehide'];
-    function dismissArrival() {
-      root.classList.remove('pl-arriving');
-      for (const name of events) window.removeEventListener(name, dismissArrival, true);
-      window.clearTimeout(deadline);
-    }
-    const deadline = window.setTimeout(dismissArrival, 750);
-    for (const name of events) window.addEventListener(name, dismissArrival, {capture:true, passive:true});
-  }
-
   const header = document.querySelector('[data-site-header]');
   if (!header) return;
   const menu = header.querySelector('[data-site-menu]');
   const trigger = menu.querySelector('summary');
-  const mobile = matchMedia('(max-width:61rem)');
   const normalize = path => path.replace(/\/index\.html$/, '/').replace(/\/+$/, '') || '/';
   const here = normalize(location.pathname);
 
@@ -46,9 +33,6 @@
   document.addEventListener('focusin', event => {
     if (!menu.contains(event.target)) closeMenu();
   });
-  const closeAtDesktop = () => { if (!mobile.matches) closeMenu(); };
-  if (mobile.addEventListener) mobile.addEventListener('change', closeAtDesktop);
-  else mobile.addListener(closeAtDesktop);
   window.addEventListener('pagehide', () => closeMenu());
 
   if (here === '/') {
