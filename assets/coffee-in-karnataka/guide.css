@@ -1,0 +1,485 @@
+main.karnataka-guide {
+  --ink: #30252a;
+  --plum: #653b70;
+  --line: #d8cfc2;
+  --paper: #faf7f0;
+  --sage: #e5eddb;
+  --faint: #655b56;
+  --serif: Georgia,"Times New Roman",serif;
+  --sans: "Ploomi UI",Arial,sans-serif;
+}
+
+main.karnataka-guide {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: normal 1rem/1.5 var(--sans);
+}
+
+main.karnataka-guide {
+  max-width: 1176px;
+  margin: auto;
+  padding: 0 clamp(20px,5vw,72px);
+}
+
+main.karnataka-guide a {
+  color: var(--plum);
+  text-underline-offset: .18em;
+  text-decoration-thickness: .075em;
+}
+
+main.karnataka-guide a:focus-visible,
+main.karnataka-guide input:focus-visible,
+main.karnataka-guide summary:focus-visible {
+  outline: 3px solid #805592;
+  outline-offset: 3px;
+}
+
+main.karnataka-guide .byline,
+main.karnataka-guide .eyebrow,
+main.karnataka-guide .captioncredit,
+main.karnataka-guide .refs,
+main.karnataka-guide .venue-count,
+main.karnataka-guide .indexgrid,
+main.karnataka-guide .quicknav,
+main.karnataka-guide .maplinks,
+main.karnataka-guide .back {
+  font-family: var(--sans);
+}
+
+main.karnataka-guide h1,
+main.karnataka-guide h2,
+main.karnataka-guide h3,
+main.karnataka-guide h4,
+main.karnataka-guide p,
+main.karnataka-guide figure {
+  margin: 0;
+}
+
+main.karnataka-guide h1,
+main.karnataka-guide h2,
+main.karnataka-guide h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  color: #50354c;
+}
+
+main.karnataka-guide h1 {
+  font-size: clamp(62px,8vw,106px);
+  line-height: .94;
+  letter-spacing: -.065em;
+  max-width: 9ch;
+  margin: 1rem 0 1.35rem;
+}
+
+main.karnataka-guide h2 {
+  font-size: clamp(32px,4.8vw,58px);
+  line-height: 1.06;
+  letter-spacing: -.045em;
+}
+
+main.karnataka-guide h3 {
+  font-size: clamp(26px,3.2vw,39px);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+
+main.karnataka-guide h4 {
+  font-size: 1.12rem;
+  line-height: 1.4;
+  color: var(--plum);
+}
+
+main.karnataka-guide .eyebrow {
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: .75rem;
+  letter-spacing: .13em;
+  color: var(--plum);
+}
+
+main.karnataka-guide .hero {
+  display: grid;
+  grid-template-columns: minmax(0,.83fr) minmax(0,1.17fr);
+  align-items: center;
+  gap: clamp(26px,4vw,70px);
+  padding: clamp(36px,6vw,82px) 0 36px;
+}
+
+main.karnataka-guide .sub {
+  font-family: var(--serif);
+  font-size: clamp(24px,2.5vw,34px);
+  line-height: 1.21;
+  color: #57414f;
+  max-width: 25ch;
+}
+
+main.karnataka-guide .byline {
+  font-size: .88rem;
+  margin: 1.5rem 0 0;
+  color: var(--faint);
+}
+
+main.karnataka-guide figure {
+  min-width: 0;
+}
+
+main.karnataka-guide figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+main.karnataka-guide figcaption {
+  font: normal .84rem/1.5 var(--sans);
+  color: var(--faint);
+  margin-top: .55rem;
+}
+
+main.karnataka-guide .captioncredit {
+  display: block;
+  font-size: .75rem;
+  margin-top: .17rem;
+}
+
+main.karnataka-guide .captioncredit a,
+main.karnataka-guide .refs a,
+main.karnataka-guide .maplinks a {
+  color: #664278;
+}
+
+main.karnataka-guide .story,
+main.karnataka-guide .district p,
+main.karnataka-guide .intro p,
+main.karnataka-guide .groupintro,
+main.karnataka-guide .features p {
+  font-family: var(--serif);
+  font-size: clamp(17px,1.5vw,20px);
+  line-height: 1.62;
+}
+
+main.karnataka-guide .read {
+  max-width: 770px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+main.karnataka-guide .intro {
+  padding: 1rem 0 2rem;
+}
+
+main.karnataka-guide .intro .lede {
+  font-size: clamp(23px,2.6vw,32px);
+  line-height: 1.36;
+  letter-spacing: -.016em;
+}
+
+main.karnataka-guide .intro p+p,
+main.karnataka-guide .features p+p {
+  margin-top: 1rem;
+}
+
+main.karnataka-guide .quicknav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.4rem;
+  margin: 1.2rem 0 .2rem;
+  font-size: .95rem;
+}
+
+main.karnataka-guide .directory {
+  background: var(--sage);
+  padding: clamp(22px,4vw,45px);
+  border-radius: 5px;
+  margin: 1.5rem 0 3rem;
+}
+
+main.karnataka-guide .directory h2 {
+  font-size: clamp(31px,3.6vw,45px);
+}
+
+main.karnataka-guide .howcount {
+  max-width: 78ch;
+  margin: .7rem 0 1.25rem;
+}
+
+main.karnataka-guide .findbox {
+  margin-bottom: 1rem;
+}
+
+main.karnataka-guide .findbox label {
+  display: block;
+  font-size: .87rem;
+  font-weight: bold;
+  margin-bottom: .25rem;
+}
+
+main.karnataka-guide .findbox input {
+  font: inherit;
+  padding: .58rem .8rem;
+  border: 1px solid #998d9a;
+  background: #ffffffab;
+  width: min(100%,27rem);
+  border-radius: 3px;
+}
+
+main.karnataka-guide .indexgrid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 0 1.1rem;
+}
+
+main.karnataka-guide .indexgrid a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .4rem;
+  padding: .56rem 0;
+  border-top: 1px solid #b5c2b0;
+  text-decoration: none;
+  font-size: .96rem;
+}
+
+main.karnataka-guide .indexgrid a:hover {
+  text-decoration: underline;
+}
+
+main.karnataka-guide .indexgrid small {
+  font-size: .8rem;
+  color: #504a50;
+  white-space: nowrap;
+}
+
+main.karnataka-guide .indexgrid a[hidden],
+main.karnataka-guide [hidden] {
+  display: none !important;
+}
+
+main.karnataka-guide .features {
+  padding: 2.8rem 0;
+  border-top: 1px solid var(--line);
+}
+
+main.karnataka-guide .features h2 {
+  margin-bottom: 1.1rem;
+}
+
+main.karnataka-guide .features h3 {
+  margin: 1.5rem 0 .45rem;
+  font-size: clamp(24px,2.7vw,32px);
+}
+
+main.karnataka-guide .features h4 {
+  margin: 1.15rem 0 .35rem;
+}
+
+main.karnataka-guide .features figure {
+  margin: 1.6rem auto;
+  max-width: 720px;
+}
+
+main.karnataka-guide .group {
+  padding: 2.2rem 0 .8rem;
+}
+
+main.karnataka-guide .groupintro {
+  max-width: 73ch;
+  color: var(--faint);
+  margin: .75rem 0 1.2rem;
+}
+
+main.karnataka-guide .district {
+  padding: 1.45rem 0 1.6rem;
+  border-top: 1px solid var(--line);
+}
+
+main.karnataka-guide .district.has-photo {
+  display: grid;
+  grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr);
+  gap: clamp(25px,4vw,55px);
+  align-items: center;
+}
+
+main.karnataka-guide .district>div {
+  max-width: 780px;
+}
+
+main.karnataka-guide .district p+p {
+  margin-top: .5rem;
+}
+
+main.karnataka-guide .district .venue-count {
+  font-size: .82rem;
+  color: var(--faint);
+  margin: .3rem 0 .65rem;
+}
+
+main.karnataka-guide .refs,
+main.karnataka-guide .maplinks {
+  font-size: .82rem;
+  line-height: 1.6;
+  margin-top: .75rem;
+  color: var(--faint);
+}
+
+main.karnataka-guide .refs .label,
+main.karnataka-guide .maplinks .label {
+  font-weight: bold;
+}
+
+main.karnataka-guide .maplinks {
+  margin-top: .75rem;
+}
+
+main.karnataka-guide .refs {
+  margin-top: .35rem;
+}
+
+main.karnataka-guide .gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  align-items: start;
+}
+
+main.karnataka-guide .gallery>figure {
+  margin: .8rem 0;
+}
+
+main.karnataka-guide .back {
+  font-size: .88rem;
+  margin-top: .8rem;
+  display: inline-block;
+}
+
+main.karnataka-guide .data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  margin: 1.2rem 0;
+}
+
+main.karnataka-guide .data th,
+main.karnataka-guide .data td {
+  padding: .65rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+main.karnataka-guide .data th {
+  font-size: .85rem;
+  background: var(--sage);
+}
+
+main.karnataka-guide .num th:not(:first-child),
+main.karnataka-guide .num td:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+main.karnataka-guide .data td:first-child {
+  font-weight: bold;
+}
+
+main.karnataka-guide .tablewrap {
+  max-width: 100%;
+  overflow: auto;
+}
+
+main.karnataka-guide .photo-note {
+  font: normal .85rem/1.5 var(--sans);
+  color: var(--faint);
+}
+
+main.karnataka-guide .questions h3 {
+  font-size: 1.45rem;
+}
+
+@media (max-width:760px) {
+  main.karnataka-guide .hero,
+  main.karnataka-guide .district.has-photo {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  main.karnataka-guide .hero {
+    padding-top: 2rem;
+  }
+
+  main.karnataka-guide .hero h1 {
+    max-width: none;
+    font-size: clamp(57px,13vw,82px);
+  }
+
+  main.karnataka-guide .hero .sub {
+    max-width: 29ch;
+  }
+
+  main.karnataka-guide .indexgrid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  main.karnataka-guide .features {
+    padding: 2rem 0;
+  }
+
+  main.karnataka-guide .gallery {
+    grid-template-columns: 1fr;
+    gap: .5rem;
+  }
+
+  main.karnataka-guide .data {
+    font-size: .88rem;
+  }
+
+  main.karnataka-guide .data th,
+  main.karnataka-guide .data td {
+    padding: .52rem .33rem;
+  }
+
+  main.karnataka-guide .district.has-photo figure {
+    max-width: 640px;
+  }
+
+  main.karnataka-guide .num th:not(:first-child) {
+    white-space: normal;
+  }
+
+  main.karnataka-guide .byline {
+    margin: 1rem 0 0;
+  }
+}
+
+@media (max-width:445px) {
+  main.karnataka-guide .indexgrid {
+    grid-template-columns: 1fr;
+  }
+
+  main.karnataka-guide .directory {
+    padding: 1.25rem;
+  }
+
+  main.karnataka-guide .quicknav {
+    gap: .55rem 1rem;
+  }
+
+  main.karnataka-guide {
+    padding: 0 18px;
+  }
+
+  main.karnataka-guide .num th,
+  main.karnataka-guide .num td {
+    font-size: .8rem;
+  }
+
+  main.karnataka-guide .data th,
+  main.karnataka-guide .data td {
+    padding: .5rem .26rem;
+  }
+}
+
+body.karnataka-journal { background-color: #faf7f0; }
+main.karnataka-guide .journal-crumb { padding-top: 1.15rem; color: #60534f; font-size: .875rem; }
+main.karnataka-guide .journal-crumb span:first-of-type { margin-inline: .35rem; }

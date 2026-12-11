@@ -23,7 +23,7 @@
 .ph-root .ph-link{display:inline-flex;align-items:center;min-height:44px;font-size:1rem;font-weight:700;text-decoration:underline;text-underline-offset:.32em;text-decoration-thickness:1px;color:var(--ph-ink);line-height:1.4}
 .ph-root .ph-link:hover{text-decoration-thickness:2px}
 .ph-root .ph-link-white{color:white}
-.ph-root .ph-hero{min-height:clamp(28rem,68svh,43rem);position:relative;display:grid;align-items:end;isolation:isolate;background:#442b25;color:white;padding:0}
+.ph-root .ph-hero{min-height:100vh;min-height:100dvh;position:relative;display:grid;align-items:end;isolation:isolate;background:#442b25;color:white;padding:0}
 .ph-root .ph-hero-still,.ph-root .ph-hero-film,.ph-root .ph-hero-shade{position:absolute;inset:0;width:100%;height:100%;margin:0;z-index:-3}
 .ph-root .ph-hero-film,.ph-root .ph-hero-still img{display:block;width:100%;max-width:none;height:100%;object-fit:cover;object-position:50% 51%}
 .ph-root .ph-hero-film{z-index:-2;opacity:0;transition:opacity .18s ease;pointer-events:none}
@@ -32,18 +32,96 @@
 .ph-root .ph-hero-inner{padding-top:7.5rem;padding-bottom:clamp(2.5rem,6svh,4.5rem)}
 .ph-root .ph-hero h1{color:white;font-size:clamp(3.6rem,6.3vw,6.25rem);letter-spacing:-.069em;line-height:.97;max-width:24ch}
 .ph-root .ph-hero h1 span{color:#d1a9de}
-.ph-root .ph-hero-copy{font-size:clamp(1.05rem,1.43vw,1.4rem);line-height:1.48;max-width:46ch;margin-block:1rem 1.45rem;color:white}
+.ph-root .ph-hero-inner .ph-button{margin-top:clamp(1.25rem,3vh,2rem)}
 
-.ph-root .ph-coffees,
-.ph-root .ph-orders {
+.ph-root :is(.ph-entry, .ph-coffees, .ph-services, .ph-samples, .ph-orders) {
   padding-block: var(--ph-section);
 }
 .ph-root .ph-coffees {
   background: var(--ph-paper);
 }
-.ph-root .ph-coffee-heading {
+
+.ph-root .ph-section-head {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .5rem 2rem;
   margin-bottom: clamp(1.45rem, 3vw, 3rem);
 }
+.ph-root .ph-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 7vw, 7rem);
+  align-items: center;
+}
+.ph-root .ph-split h2 { max-width: 13ch; }
+.ph-root .ph-illustration {
+  display: block;
+  width: 100%;
+  max-width: 35rem;
+  height: auto;
+  margin-inline: auto;
+  mix-blend-mode: multiply;
+}
+.ph-root .ph-prose {
+  max-width: 48ch;
+  margin-block: 1.35rem 1.55rem;
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+}
+.ph-root .ph-entry { background: #f1e7f2; }
+.ph-root .ph-routes a {
+  display: grid;
+  gap: .15rem;
+  position: relative;
+  padding: .9rem 2.15rem .9rem 0;
+  border-top: 1px solid #c8b5cd;
+  color: var(--ph-ink);
+  text-decoration: none;
+}
+.ph-root .ph-routes a::after {
+  content: "→";
+  position: absolute;
+  inset-inline-end: .15rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.ph-root .ph-routes a:hover strong { text-decoration: underline; }
+.ph-root .ph-routes strong { font-size: 1.18rem; }
+.ph-root .ph-routes span { color: var(--ph-text); }
+.ph-root .ph-services { border-top: 1px solid var(--ph-rule); }
+.ph-root .ph-services .ph-split { align-items: start; }
+.ph-root .ph-services .ph-illustration { margin-top: 2.25rem; }
+.ph-root .ph-service-list > div {
+  border-top: 1px solid var(--ph-rule);
+  padding: 1.15rem 0 .8rem;
+}
+.ph-root .ph-service-list h3 {
+  color: var(--ph-ink);
+  font-size: clamp(1.35rem, 2vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+.ph-root .ph-service-list p { margin-top: .5rem; max-width: 55ch; }
+.ph-root .ph-samples { background: var(--ph-pistachio); }
+.ph-root .ph-journal { padding-block: clamp(2.25rem, 4.5vw, 4.5rem); }
+.ph-root .ph-journal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+}
+.ph-root .ph-journal h2 { font-size: clamp(2.15rem, 3.1vw, 3.45rem); }
+.ph-root .ph-journal p { margin-top: .6rem; }
+.ph-root .ph-journal nav { display: flex; flex-wrap: wrap; gap: .25rem 1.3rem; }
+@media(max-width:720px) {
+  .ph-root .ph-split { grid-template-columns: minmax(0, 1fr); gap: 1.65rem; }
+  .ph-root .ph-entry-art { order: 1; }
+  .ph-root .ph-illustration { width: 80%; max-width: 21rem; }
+  .ph-root .ph-services .ph-illustration { width: 56%; max-width: 14rem; margin: 1.4rem 0 0; }
+}
+
 .ph-root .ph-scene{position:relative;isolation:isolate;aspect-ratio:4/3;width:100%;mix-blend-mode:multiply}
 .ph-root .ph-scene img{width:100%;height:100%;display:block;object-fit:contain;max-width:none}
 .ph-root .ph-coffee-board{overflow:hidden;background:#f6f0f5;border-radius:clamp(12px,1.25vw,20px);border:1px solid #c9b4cc}
@@ -84,15 +162,6 @@
 .ph-order-terms li + li {
   margin-top: .4em;
 }
-.ph-root .ph-cafe-support {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  column-gap: 1rem;
-  margin-top: clamp(2rem, 4vw, 4rem);
-  border-top: 1px solid #b78fc3;
-  padding-top: 1.15rem;
-}
 @media(max-width:830px){
   .ph-root .ph-blend-pane{gap:1.4rem;padding:2rem}
   .ph-root .ph-blend-pane .ph-actions{gap:.6rem 1.05rem}
@@ -100,9 +169,6 @@
 @media(max-width:650px){
   .ph-root{--ph-section:3.75rem;--ph-edge:1.25rem}
   .ph-root h2{font-size:clamp(2.75rem,11.1vw,4.2rem)}
-  .ph-root .ph-hero {
-    min-height: clamp(25rem, 64svh, 34rem);
-  }
   .ph-root .ph-hero-inner {
     padding-block: 7rem 2.75rem;
   }
@@ -114,7 +180,6 @@
   .ph-root .ph-hero h1 br {
     display: none;
   }
-  .ph-root .ph-hero-copy{max-width:30ch;font-size:1.05rem;margin:1.05rem 0 1.5rem}
   .ph-root .ph-hero-shade{background:linear-gradient(180deg,rgba(18,9,7,.48),rgba(18,9,7,.06) 25%,rgba(18,9,7,.44) 54%,rgba(18,9,7,.72) 100%)}
   .ph-root .ph-actions{gap:.75rem 1.1rem}
   .ph-root .ph-button{min-height:48px;padding:.75rem 1.25rem}
@@ -132,10 +197,8 @@
   .ph-root .ph-eyebrow{margin-bottom:.75rem}
 }
 @media(max-height:560px) and (min-aspect-ratio:4/5){
-  .ph-root .ph-hero{min-height:auto}
   .ph-root .ph-hero-inner{padding-top:100px;padding-bottom:2.25rem}
   .ph-root .ph-hero h1{font-size:clamp(2.65rem,6vw,4.25rem)}
-  .ph-root .ph-hero-copy{margin-block:.8rem 1.1rem}
 }
 @media(prefers-reduced-motion:reduce){
   .ph-root *{transition:none!important}

@@ -4,7 +4,7 @@
   if (!page) return;
   const base = '/assets/identity/';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const portrait = window.matchMedia('(max-aspect-ratio: 4/5)');
+  const portrait = window.matchMedia('(orientation: portrait)');
   const connection = navigator.connection;
   const motionKey = 'ploomi:background-motion';
   const hero = page.querySelector('[data-ploomi-hero]');

@@ -50,21 +50,37 @@
 <main id="main" class="ph-root">
   <section class="ph-hero pl-home-hero" data-ploomi-hero aria-labelledby="hero-title">
     <picture class="ph-hero-still">
-      <source media="(max-aspect-ratio: 4/5)" srcset="/assets/identity/hero-mobile.webp">
+      <source media="(orientation: portrait)" srcset="/assets/identity/hero-mobile.webp">
       <img src="/assets/identity/hero-desktop.webp" width="1280" height="720" alt="" fetchpriority="high">
     </picture>
     <video class="ph-hero-film" loop muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <div class="ph-hero-shade"></div>
     <div class="ph-wrap ph-hero-inner">
-      <h1 id="hero-title">Wholesale coffee for <br>cafés and restaurants<span>.</span></h1>
-      <p class="ph-hero-copy">Taste our blends before you choose the coffee you’ll serve.</p>
-      <a class="ph-button ph-button-paper" href="/samples/">Request a coffee sample</a>
+      <h1 id="hero-title">Wholesale coffee<br> for cafés<span>.</span></h1>
+      <a class="ph-button ph-button-paper" href="#coffee">Explore the blends</a>
+    </div>
+  </section>
+
+  <section class="ph-entry" id="start" aria-labelledby="start-title">
+    <div class="ph-wrap ph-split">
+      <div class="ph-entry-art"><img class="ph-illustration" src="/assets/identity/motion/machine.webp" srcset="/assets/identity/motion/machine-480.webp 480w, /assets/identity/motion/machine.webp 720w" sizes="(max-width: 720px) 78vw, (max-width: 1550px) 38vw, 570px" width="720" height="540" loading="lazy" decoding="async" alt="An espresso machine in its open crate with a set of café keys."></div>
+      <div>
+        <h2 id="start-title">Coffee for your counter.</h2>
+        <p class="ph-prose">Ploomi is the wholesale coffee brand from Bermito’s roastery in Kozhikode. We supply whole beans and ground coffee to cafés, bakeries and hotels across India.</p>
+        <div class="ph-routes">
+          <a href="#equipment"><strong>Opening a café?</strong><span>Plan your equipment and training.</span></a>
+          <a href="/journal/switching-your-cafes-house-coffee/"><strong>Changing your house coffee?</strong><span>Compare your current espresso with a sample.</span></a>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="ph-coffees" id="coffee" aria-labelledby="coffee-title">
     <div class="ph-wrap">
-      <h2 class="ph-coffee-heading" id="coffee-title">Meet the blends.</h2>
+      <div class="ph-section-head">
+        <h2 id="coffee-title">Meet the blends.</h2>
+        <a class="ph-link" href="/coffees/">See all coffee details</a>
+      </div>
       <div class="ph-coffee-board" id="counter">
         <div class="ph-coffee-tabs" aria-label="Choose a coffee">
           <a id="ph-tab-house" href="#blend-house" data-blend-tab="house">House Blend</a>
@@ -90,7 +106,52 @@
           <div class="ph-blend-text"><p class="ph-eyebrow">Seasonal blend</p><h3>Christmas Blend</h3><p>For a festive coffee special or a pairing with Christmas bakes.</p><div class="ph-profile"><span>Seasonal availability</span><strong>Ask about the coffee available for your dates.</strong></div><div class="ph-actions"><a class="ph-button" href="/samples/?blend=christmas">Ask for a seasonal sample</a><a class="ph-link" href="/coffees/christmas/">Blend details</a></div></div>
         </article>
       </div>
-      <p class="ph-coffee-note">We’ll confirm the current coffee, sample fee and delivery to your PIN before you pay.</p>
+      <p class="ph-coffee-note">Ask about whole beans or a grind for your brewer. Wholesale pack sizes include 100 g, 250 g, 1 kg and 5 kg, subject to availability.</p>
+    </div>
+  </section>
+
+  <section class="ph-services" aria-labelledby="service-title">
+    <div class="ph-wrap ph-split">
+      <div>
+        <h2 id="service-title">Support for your café.</h2>
+        <img class="ph-illustration" src="/assets/identity/motion/pour.webp" srcset="/assets/identity/motion/pour-480.webp 480w, /assets/identity/motion/pour.webp 720w" sizes="(max-width: 720px) 78vw, (max-width: 1550px) 38vw, 570px" width="720" height="540" loading="lazy" decoding="async" alt="A pitcher pouring milk into a row of espresso cups.">
+      </div>
+      <div class="ph-service-list">
+        <div id="training">
+          <h3>Barista training</h3>
+          <p>Practise dialling in espresso, steaming milk and making the drinks on your menu with your team.</p>
+          <a class="ph-link" href="/contact/?interest=Training+%26+brewing+support">Ask about training</a>
+        </div>
+        <div id="support">
+          <h3>Brewing support</h3>
+          <p>If a shot tastes different, send us your dose, yield and shot time. We’ll help you work out what to adjust.</p>
+          <a class="ph-link" href="/contact/?interest=Training+%26+brewing+support">Discuss a brew</a>
+        </div>
+        <div id="equipment">
+          <h3>Equipment advice</h3>
+          <p>Tell us about your busiest hour, counter space and budget. We’ll help you choose a machine and grinder for your service.</p>
+          <a class="ph-link" href="/contact/?interest=Equipment+%26+caf%C3%A9+guidance">Plan your setup</a>
+        </div>
+        <div id="custom-blends">
+          <h3>Custom blends &amp; private labels</h3>
+          <p>Bring us a flavour you want for your house espresso, or ask about offering coffee in packs carrying your own café’s name.</p>
+          <a class="ph-link" href="/contact/?interest=Custom+blends+and+private+labels">Discuss your coffee label</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ph-samples" aria-labelledby="sample-title">
+    <div class="ph-wrap ph-split">
+      <div>
+        <h2 id="sample-title">Taste it on your own bar.</h2>
+        <p class="ph-prose">Choose a paid sample, pull a shot on your machine and try it with the milk you serve. We’ll confirm the coffee, pack size, sample fee and delivery to your PIN before you pay.</p>
+        <div class="ph-actions">
+          <a class="ph-button" href="/samples/">Choose your samples</a>
+          <a class="ph-link" href="/journal/how-to-evaluate-coffee-samples-for-your-cafe/">How to taste samples</a>
+        </div>
+      </div>
+      <img class="ph-illustration" src="/assets/identity/motion/drawer.webp" srcset="/assets/identity/motion/drawer-480.webp 480w, /assets/identity/motion/drawer.webp 720w" sizes="(max-width: 720px) 78vw, (max-width: 1550px) 38vw, 570px" width="720" height="540" loading="lazy" decoding="async" alt="Coffee sample packets arranged in a green tasting drawer.">
     </div>
   </section>
 
@@ -150,17 +211,26 @@
         <h2 id="order-title">Your first wholesale order.</h2>
         <div class="ph-order-copy">
           <ul class="ph-order-terms">
-            <li>No minimum wholesale order.</li>
+            <li>Order the quantity you need, with no wholesale minimum. Your quote includes GST and your order comes with a GST invoice.</li>
             <li>Dispatch within 48 hours of confirmation.</li>
             <li>Free delivery on wholesale orders in Kerala. We quote delivery elsewhere and for paid samples.</li>
           </ul>
           <a class="ph-button ph-button-paper" href="/contact/?interest=Wholesale+coffee">Get wholesale pricing</a>
         </div>
       </div>
-      <div class="ph-cafe-support" id="start">
-        <p>We can help with <span id="training">barista training</span>, <span id="support">brewing</span>, <span id="equipment">equipment</span> and <span id="custom-blends">private labels</span>.</p>
-        <a class="ph-link ph-link-white" href="/wholesale/#guidance">See café services</a>
+    </div>
+  </section>
+  <section class="ph-journal" aria-labelledby="journal-title">
+    <div class="ph-wrap ph-journal-row">
+      <div>
+        <h2 id="journal-title">Ploomi Journal</h2>
+        <p>Find cafés, roasters and coffee estates by district.</p>
       </div>
+      <nav aria-label="Coffee guides by state">
+        <a class="ph-link" href="/journal/coffee-in-kerala/">Coffee in Kerala</a>
+        <a class="ph-link" href="/journal/coffee-in-karnataka/">Coffee in Karnataka</a>
+        <a class="ph-link" href="/journal/">All guides</a>
+      </nav>
     </div>
   </section>
 </main><footer class="pl-site-footer" aria-label="Ploomi Coffee">
