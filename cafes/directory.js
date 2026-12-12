@@ -8,11 +8,11 @@
   const state = form.querySelector("select");
   const clear = form.querySelector("button[type=reset]");
   const status = document.querySelector(".directory-status");
-  const shortcut = document.querySelector("[data-kerala-shortcut]");
+
 
   function normalize(value) {
     return value.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "")
-      .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+      .replace(/[^\p{L}\p{N}]+/gu, " ").trim().replace(/\bmysore\b/g,"mysuru").replace(/\bcochin\b/g,"kochi").replace(/\bbangalore\b/g,"bengaluru").replace(/\bcalicut\b/g,"kozhikode");
   }
 
   const groups = Array.from(document.querySelectorAll(".cafe-state")).map(element => {
@@ -29,9 +29,6 @@
   let openBeforeFiltering;
 
   function update() {
-    if (location.hash === "#kerala" && state.value !== "Kerala") {
-      history.replaceState(history.state, "", location.pathname + location.search);
-    }
     const filtering = Boolean(input.value.trim() || state.value);
     const normalized = normalize(input.value);
     const words = normalized.split(" ").filter(Boolean);
@@ -62,33 +59,37 @@
     return total + (total === 1 ? " café" : " cafés");
   }
 
-  function selectKerala() {
-    if (groups.some(group => group.region === "Kerala")) {
-      input.value = "";
-      state.value = "Kerala";
-      update();
-    }
-  }
-
-  input.addEventListener("input", update);
-  state.addEventListener("change", update);
-  form.addEventListener("submit", event => { event.preventDefault(); update(); });
-  form.addEventListener("reset", event => {
-    event.preventDefault();
-    input.value = "";
-    state.value = "";
+  function sync() {
+    const url = new URL(location.href);
+    if (input.value.trim()) url.searchParams.set("q",input.value.trim());
+    else url.searchParams.delete("q");
+    url.hash=groups.find(g=>g.region===state.value)?.element.id || "";
+    history.replaceState(history.state,"",url);
     update();
-    input.focus();
-  });
-  shortcut.addEventListener("click", selectKerala);
-  window.addEventListener("hashchange", event => {
-    if (location.hash === "#kerala") selectKerala();
-    else if (new URL(event.oldURL).hash === "#kerala" && state.value === "Kerala") {
-      state.value = "";
-      update();
-    }
-  });
-  if (location.hash === "#kerala") selectKerala();
-  else update();
-  form.hidden = false;
+  }
+  function restore(){
+    const group=groups.find(g=>g.element.id===location.hash.slice(1));
+    state.value=group?.region || "";
+    input.value=new URL(location.href).searchParams.get("q") || "";
+    update();
+    if (group) form.scrollIntoView({block:"start"});
+  }
+  input.addEventListener("input",sync);
+  state.addEventListener("change",sync);
+  form.addEventListener("submit",e=>{e.preventDefault();sync()});
+  form.addEventListener("reset",e=>{e.preventDefault();input.value="";state.value="";sync();input.focus()});
+  document.querySelectorAll(".directory-hero a[href^='#']").forEach(link=>link.addEventListener("click",e=>{
+    const group=groups.find(g=>g.element.id===link.hash.slice(1));
+    if (!group) return;
+    e.preventDefault();state.value=group.region;input.value="";sync();form.scrollIntoView({block:"start"});
+  }));
+  window.addEventListener("hashchange",restore);
+  form.hidden=false;
+  restore();
+  // Native fragment scrolling can run after the filters have opened a state.
+  if (groups.some(g=>g.element.id===location.hash.slice(1))) {
+    window.addEventListener('load',()=>document.fonts.ready.then(()=>requestAnimationFrame(()=>{
+      if(state.value) form.scrollIntoView({block:'start',behavior:'instant'});
+    })),{once:true});
+  }
 })();

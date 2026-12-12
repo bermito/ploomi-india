@@ -26,3 +26,14 @@ The three pictures in `assets/journal-guides/` are original AI-generated editori
 ## Ploomi Journal illustrated guides
 
 The nine editorial covers in `assets/journal-atlas/` are original AI-generated screenprint-style illustrations commissioned for the Journal. Each has a 1200 px and 576 px WebP edition. The interactive diagrams were created for the individual articles.
+
+## Photography refresh, 12 December 2026
+
+The display files in assets/photographs are responsive WebP exports. They illustrate coffee, service and preparation. They do not document specific Ploomi blends, client relationships, current packaging, farms supplying a blend or the contents of a sample kit.
+
+- founders comes from [Bermito’s roastery story](https://bermito.com/pages/roastery), original IMG_4875.heic.
+- harvest, picking, process, drying and cooling are frames from the existing [Bermito homepage film](https://bermito.com/cdn/shop/videos/c/vp/77effd16422b4ab29cc5b86988f3b358/77effd16422b4ab29cc5b86988f3b358.HD-720p-3.0Mbps-101315847.mp4?v=0).
+- shelf, weigh, dose, tin, grind, filter, kettle, pour, bloom, brew and taste are frames from [Bermito’s brewing film](https://bermito.com/cdn/shop/videos/c/vp/6486845ae54c4ceb953f9dd00aae289a/6486845ae54c4ceb953f9dd00aae289a.HD-1080p-7.2Mbps-81152453.mp4?v=0).
+- barista, training, coffee and latte are licensed reference photographs documented in SAMPLE-PHOTOS.md. These are general coffee scenes. espresso is the Bengaluru photograph by Aditya Oberai credited in Coffee in Karnataka under the Pexels licence.
+- shot and beans use the existing counter/hero-wide.webp and identity/hero-desktop.webp photographic assets. District photos retain their credits on each guide. The shared directory preview uses anonymous roasted beans wherever there is no verified branch photo.
+- Fraunces from the Tamil Nadu guide is distributed under the SIL Open Font License in assets/photographs/F-OFL.txt.
